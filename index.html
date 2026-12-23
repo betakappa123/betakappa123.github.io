@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Benjamin Cai</title>
+<meta name="claude:search" content="Personal portfolio website for Benjamin Cai, a business analytics graduate student and former Division I golfer. A golf shot loads the page, then scrolling moves one gold ball across a surface of fine lines that bends like gravity, past projects, experience, playable hobby tiles and contact links. Dark pine green, cinematic, scroll-driven.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<link rel="preload" href="font/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="surface" aria-hidden="true"></canvas>
+<div id="ball" aria-hidden="true"></div>
+
+<div id="loader" role="status" aria-label="Loading">
+  <video id="swing" muted playsinline preload="auto" poster="img/loader.webp" src="swing.mp4"></video>
+  <button id="skip" type="button">Skip</button>
+</div>
+
+<header id="bar">
+  <a class="me" href="#top">Benjamin Cai</a>
+  <nav aria-label="Sections">
+    <a href="#projects">Projects</a><a href="#about">About</a><a href="#off">Off the clock</a><a href="#hello">Say hello</a>
+  </nav>
+</header>
+
+<main>
+  <section id="top" class="hero">
+    <div class="stage">
+      <h1 id="name" aria-label="Benjamin Cai"><span class="w">Benjamin</span> <span class="w">Cai</span></h1>
+      <div class="intro">
+        <p>Former D1 golfer, now studying business analytics at USC.</p>
+        <p class="btns"><a class="btn solid" href="#hello">Say hello</a><a class="btn" href="#projects">See my projects</a></p>
+      </div>
+      <p id="line">I like good analysis, and I like it even more when people understand it.</p>
+    </div>
+  </section>
+
+  <section id="projects" class="work">
+    <h2 class="huge">Projects</h2>
+
+    <article class="project mid" id="p-bench">
+      <div class="stage">
+        <div class="art" style="--img:url(img/court.webp);--pos:72% 0%"></div>
+        <figure class="shot photo"><img src="img/presenting.webp" alt="Three teammates at the front of a classroom, one speaking at the podium in front of a slide about play-by-play events" width="1500" height="1000" loading="lazy"><figcaption>Presenting it at the case competition</figcaption></figure>
+        <figure class="shot photo team"><img src="img/team-formal.webp" alt="The five-person team in dark suits on a campus lawn, hands folded" width="1500" height="1000" loading="lazy"><img class="swap" src="img/team-peace.webp" alt="The same five teammates a moment later, all holding up peace signs" width="1500" height="1000" loading="lazy"><figcaption><span>The team</span><span>The team, a few seconds later</span></figcaption></figure>
+        <div class="say">
+          <h3>NBA Analytics Dashboard</h3>
+          <p>A live dashboard that shows how much value NBA bench players really add. I worked on every part of it with my team for the USC MSBA Sports Analytics Case Competition.</p>
+          <p class="btns"><a class="btn solid" href="#nba-analytics-dashboard">Case study</a><a class="btn" href="https://yongguan0702.github.io/bench-explorer/">Live dashboard</a></p>
+        </div>
+      </div>
+    </article>
+
+    <article class="project flip" id="p-yunnan">
+      <div class="stage">
+        <div class="art" style="--img:url(img/terraces.webp);--pos:50% 60%"></div>
+        <figure class="shot map"><svg class="globe" viewBox="0 0 1200 900" role="img" aria-label="A globe drawn in fine lines, with gold routes from Yunnan to Japan, Australia, Germany and the United States"><defs><linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="621" y1="441" x2="778" y2="95"><stop offset=".72" stop-color="#f6bd62"/><stop offset="1" stop-color="#f6bd62" stop-opacity=".15"/></linearGradient><radialGradient id="gl" cx="621" cy="441" r="330" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f6bd62" stop-opacity=".34"/><stop offset=".45" stop-color="#f6bd62" stop-opacity=".07"/><stop offset="1" stop-color="#f6bd62" stop-opacity="0"/></radialGradient></defs><path class="sea" d="M531 90.5L534 90.5M570 90.5L576 90.5M606 90.5L636 90.5M639 90.5L648 90.5M546 99.5L549 99.5M558 99.5L690 99.5M460 108.5L463 108.5M472 108.5L709 108.5M437 117.5L440 117.5M458 117.5L509 117.5M521 117.5L524 117.5M530 117.5L719 117.5M417 126.5L432 126.5M453 126.5L729 126.5M400 135.5L427 135.5M454 135.5L598 135.5M604 135.5L721 135.5M727 135.5L742 135.5M745 135.5L751 135.5M754 135.5L763 135.5M385 144.5L463 144.5M469 144.5L517 144.5M526 144.5L586 144.5M589 144.5L595 144.5M622 144.5L667 144.5M673 144.5L685 144.5M688 144.5L700 144.5M709 144.5L715 144.5M718 144.5L790 144.5M371 153.5L380 153.5M386 153.5L398 153.5M440 153.5L470 153.5M479 153.5L506 153.5M512 153.5L539 153.5M545 153.5L563 153.5M656 153.5L668 153.5M701 153.5L749 153.5M770 153.5L806 153.5M359 162.5L362 162.5M365 162.5L368 162.5M371 162.5L392 162.5M407 162.5L416 162.5M446 162.5L449 162.5M458 162.5L464 162.5M473 162.5L476 162.5M494 162.5L497 162.5M509 162.5L512 162.5M518 162.5L527 162.5M542 162.5L545 162.5M674 162.5L737 162.5M773 162.5L821 162.5M347 171.5L353 171.5M359 171.5L374 171.5M377 171.5L380 171.5M392 171.5L407 171.5M464 171.5L536 171.5M539 171.5L719 171.5M761 171.5L764 171.5M773 171.5L830 171.5M336 180.5L354 180.5M366 180.5L390 180.5M393 180.5L396 180.5M495 180.5L687 180.5M753 180.5L768 180.5M774 180.5L843 180.5M326 189.5L332 189.5M371 189.5L374 189.5M563 189.5L620 189.5M761 189.5L773 189.5M785 189.5L851 189.5M317 198.5L323 198.5M740 198.5L776 198.5M794 198.5L863 198.5M737 207.5L785 207.5M797 207.5L872 207.5M735 216.5L795 216.5M801 216.5L879 216.5M298 225.5L313 225.5M316 225.5L322 225.5M733 225.5L757 225.5M760 225.5L886 225.5M291 234.5L300 234.5M303 234.5L306 234.5M312 234.5L315 234.5M768 234.5L894 234.5M281 243.5L293 243.5M296 243.5L302 243.5M308 243.5L311 243.5M347 243.5L350 243.5M764 243.5L770 243.5M779 243.5L902 243.5M283 252.5L298 252.5M304 252.5L307 252.5M331 252.5L346 252.5M355 252.5L364 252.5M769 252.5L775 252.5M778 252.5L907 252.5M280 261.5L286 261.5M292 261.5L301 261.5M310 261.5L313 261.5M322 261.5L358 261.5M772 261.5L781 261.5M787 261.5L913 261.5M275 270.5L296 270.5M302 270.5L311 270.5M341 270.5L359 270.5M383 270.5L407 270.5M773 270.5L788 270.5M791 270.5L920 270.5M269 279.5L293 279.5M296 279.5L305 279.5M344 279.5L356 279.5M380 279.5L395 279.5M770 279.5L791 279.5M803 279.5L923 279.5M267 288.5L303 288.5M378 288.5L396 288.5M768 288.5L789 288.5M795 288.5L930 288.5M265 297.5L310 297.5M379 297.5L397 297.5M754 297.5L796 297.5M802 297.5L934 297.5M267 306.5L270 306.5M279 306.5L306 306.5M312 306.5L321 306.5M369 306.5L390 306.5M753 306.5L801 306.5M807 306.5L939 306.5M281 315.5L314 315.5M368 315.5L386 315.5M716 315.5L719 315.5M749 315.5L800 315.5M809 315.5L944 315.5M292 324.5L304 324.5M709 324.5L721 324.5M724 324.5L739 324.5M757 324.5L793 324.5M811 324.5L946 324.5M705 333.5L747 333.5M762 333.5L792 333.5M810 333.5L951 333.5M723 342.5L750 342.5M765 342.5L780 342.5M789 342.5L792 342.5M801 342.5L954 342.5M285 351.5L288 351.5M717 351.5L774 351.5M780 351.5L783 351.5M789 351.5L957 351.5M285 360.5L291 360.5M342 360.5L348 360.5M726 360.5L777 360.5M783 360.5L960 360.5M282 369.5L291 369.5M339 369.5L348 369.5M732 369.5L963 369.5M283 378.5L289 378.5M340 378.5L352 378.5M733 378.5L964 378.5M281 387.5L293 387.5M341 387.5L359 387.5M740 387.5L968 387.5M282 396.5L291 396.5M345 396.5L366 396.5M369 396.5L372 396.5M738 396.6L969 396.5M280 405.5L289 405.5M367 405.5L388 405.5M733 405.6L970 405.5M279 414.5L291 414.5M378 414.5L420 414.5M732 414.7L741 414.6M744 414.6L972 414.5M280 423.5L292 423.5M379 423.5L427 423.5M727 423.8L736 423.7M745 423.6L973 423.5M279 432.5L291 432.5M372 432.5L432 432.5M717 433.1L738 432.7M744 432.6L975 432.5M281 441.5L293 441.5M365 441.5L434 441.5M557 443.9L563 444.4M698 443L974 441.5M203 450.5L206 450.5M284 450.5L290 450.5M350 450.5L449 450.5M536 451.5L566 453.5M665 454.5L677 453.5M683 453L977 450.5M202 459.5L205 459.5M328 459.5L448 459.5M529 460.1L571 462.5M655 463.7L673 462.3M685 461.4L745 459.6M748 459.6L976 459.5M202 468.5L205 468.5M289 468.5L448 468.5M517 468.8L577 471.1M655 471.8L673 470.7M679 470.3L745 468.6M757 468.5L976 468.5M202 477.5L205 477.5M292 477.5L448 477.5M502 477.6L583 479.6M661 479.5L742 477.6M754 477.5L976 477.5M202 486.5L205 486.5M322 486.5L451 486.5M490 486.5L580 487.7M592 488.1L601 488.2M673 487.5L745 486.5M754 486.5L976 486.5M203 495.5L206 495.5M320 495.5L455 495.5M491 495.5L602 496.5M677 496L749 495.5M755 495.5L767 495.5M770 495.5L977 495.5M203 504.5L206 504.5M317 504.5L455 504.5M488 504.5L605 505M680 504.7L758 504.5M764 504.5L770 504.5M782 504.5L974 504.5M204 513.5L207 513.5M312 513.5L459 513.5M486 513.5L606 513.7M618 513.8L636 513.7M678 513.6L741 513.5M744 513.5L762 513.5M771 513.5L975 513.5M205 522.5L208 522.5M307 522.5L463 522.5M481 522.5L607 522.6M616 522.6L640 522.6M667 522.6L736 522.5M739 522.5L775 522.5M787 522.5L973 522.5M206 531.5L209 531.5M299 531.5L467 531.5M473 531.5L485 531.5M494 531.5L608 531.5M614 531.5L650 531.5M659 531.5L761 531.5M767 531.5L773 531.5M788 531.5L971 531.5M208 540.5L211 540.5M286 540.5L484 540.5M499 540.5L607 540.5M622 540.5L727 540.5M730 540.5L778 540.5M784 540.5L970 540.5M209 549.5L212 549.5M278 549.5L485 549.5M494 549.5L617 549.5M629 549.5L722 549.5M743 549.5L968 549.5M211 558.5L214 558.5M271 558.5L586 558.5M592 558.5L619 558.5M640 558.5L712 558.5M736 558.5L907 558.5M910 558.5L967 558.5M213 567.5L216 567.5M270 567.5L591 567.5M609 567.5L621 567.5M642 567.5L705 567.5M735 567.5L792 567.5M801 567.5L966 567.5M267 576.5L603 576.5M621 576.5L630 576.5M645 576.5L693 576.5M741 576.5L753 576.5M777 576.5L795 576.5M798 576.5L816 576.5M831 576.5L846 576.5M873 576.5L903 576.5M906 576.5L909 576.5M912 576.5L921 576.5M924 576.5L927 576.5M930 576.5L963 576.5M269 585.5L611 585.5M635 585.5L641 585.5M644 585.5L677 585.5M734 585.5L746 585.5M749 585.5L764 585.5M770 585.5L824 585.5M833 585.5L839 585.5M887 585.5L959 585.5M272 594.5L617 594.5M644 594.5L680 594.5M731 594.5L743 594.5M758 594.5L797 594.5M812 594.5L824 594.5M827 594.5L833 594.5M890 594.5L956 594.5M275 603.5L623 603.5M650 603.5L686 603.5M728 603.5L740 603.5M752 603.5L755 603.5M764 603.5L830 603.5M833 603.5L851 603.5M878 603.5L887 603.5M899 603.5L953 603.5M279 612.5L630 612.5M660 612.5L717 612.5M720 612.5L747 612.5M753 612.5L765 612.5M768 612.5L849 612.5M855 612.5L858 612.5M873 612.5L951 612.5M279 621.5L639 621.5M657 621.5L948 621.5M283 630.5L658 630.5M670 630.5L784 630.5M790 630.5L865 630.5M871 630.5L943 630.5M284 639.5L314 639.5M320 639.5L671 639.5M677 639.5L683 639.5M719 639.5L728 639.5M740 639.5L770 639.5M776 639.5L836 639.5M839 639.5L863 639.5M869 639.5L938 639.5M273 648.5L303 648.5M321 648.5L807 648.5M834 648.5L858 648.5M876 648.5L936 648.5M272 657.5L299 657.5M323 657.5L803 657.5M830 657.5L857 657.5M875 657.5L929 657.5M277 666.5L304 666.5M325 666.5L778 666.5M844 666.5L850 666.5M877 666.5L925 666.5M282 675.5L306 675.5M324 675.5L768 675.5M882 675.5L921 675.5M279 684.5L306 684.5M324 684.5L756 684.5M882 684.5L915 684.5M285 693.5L312 693.5M327 693.5L750 693.5M885 693.5L909 693.5M285 702.5L738 702.5M882 702.5L903 702.5M283 711.5L286 711.5M289 711.5L715 711.5M877 711.5L895 711.5M290 720.5L701 720.5M869 720.5L887 720.5M298 729.5L697 729.5M862 729.5L880 729.5M306 738.5L696 738.5M855 738.5L873 738.5M315 747.5L699 747.5M846 747.5L864 747.5M324 756.5L699 756.5M765 756.5L795 756.5M801 756.5L804 756.5M837 756.5L855 756.5M334 765.5L703 765.5M745 765.5L805 765.5M820 765.5L844 765.5M345 774.5L696 774.5M717 774.5L813 774.5M822 774.5L834 774.5M356 783.5L806 783.5M809 783.5L824 783.5M368 792.5L809 792.5M382 801.5L796 801.5M397 810.5L781 810.5M413 819.5L764 819.5M432 828.5L747 828.5M454 837.5L724 837.5M481 846.5L697 846.5M522 855.5L660 855.5"/><path class="soil" d="M534 90.5L570 90.5M576 90.5L606 90.5M636 90.5L639 90.5M489 99.5L546 99.5M549 99.5L558 99.5M463 108.5L472 108.5M709 108.5L718 108.5M440 117.5L458 117.5M509 117.5L521 117.5M524 117.5L530 117.5M719 117.5L743 117.5M432 126.5L453 126.5M729 126.5L762 126.5M427 135.5L454 135.5M598 135.5L604 135.5M721 135.5L727 135.5M742 135.5L745 135.5M751 135.5L754 135.5M763 135.5L778 135.5M463 144.5L469 144.5M517 144.5L526 144.5M586 144.5L589 144.5M595 144.5L622 144.5M667 144.5L673 144.5M685 144.5L688 144.5M700 144.5L709 144.5M715 144.5L718 144.5M790 144.5L793 144.5M380 153.5L386 153.5M398 153.5L440 153.5M470 153.5L479 153.5M506 153.5L512 153.5M539 153.5L545 153.5M563 153.5L656 153.5M668 153.5L701 153.5M749 153.5L770 153.5M362 162.5L365 162.5M368 162.5L371 162.5M392 162.5L407 162.5M416 162.5L446 162.5M449 162.5L458 162.5M464 162.5L473 162.5M476 162.5L494 162.5M497 162.5L509 162.5M512 162.5L518 162.5M527 162.5L542 162.5M545 162.5L674 162.5M737 162.5L773 162.5M353 171.5L359 171.5M374 171.5L377 171.5M380 171.5L392 171.5M407 171.5L464 171.5M536 171.5L539 171.5M719 171.5L761 171.5M764 171.5L773 171.5M354 180.5L366 180.5M390 180.5L393 180.5M396 180.5L495 180.5M687 180.5L753 180.5M768 180.5L774 180.5M332 189.5L371 189.5M374 189.5L563 189.5M620 189.5L761 189.5M773 189.5L785 189.5M323 198.5L740 198.5M776 198.5L794 198.5M308 207.5L737 207.5M785 207.5L797 207.5M300 216.5L735 216.5M795 216.5L801 216.5M292 225.5L298 225.5M313 225.5L316 225.5M322 225.5L733 225.5M757 225.5L760 225.5M285 234.5L291 234.5M300 234.5L303 234.5M306 234.5L312 234.5M315 234.5L768 234.5M278 243.5L281 243.5M293 243.5L296 243.5M302 243.5L308 243.5M311 243.5L347 243.5M350 243.5L764 243.5M770 243.5L779 243.5M271 252.5L283 252.5M298 252.5L304 252.5M307 252.5L331 252.5M346 252.5L355 252.5M364 252.5L769 252.5M775 252.5L778 252.5M265 261.5L280 261.5M286 261.5L292 261.5M301 261.5L310 261.5M313 261.5L322 261.5M358 261.5L772 261.5M781 261.5L787 261.5M260 270.5L275 270.5M296 270.5L302 270.5M311 270.5L341 270.5M359 270.5L383 270.5M407 270.5L773 270.5M788 270.5L791 270.5M254 279.5L269 279.5M293 279.5L296 279.5M305 279.5L344 279.5M356 279.5L380 279.5M395 279.5L770 279.5M791 279.5L803 279.5M249 288.5L267 288.5M303 288.5L378 288.5M396 288.5L768 288.5M789 288.5L795 288.5M244 297.5L265 297.5M310 297.5L379 297.5M397 297.5L754 297.5M796 297.5L802 297.5M240 306.5L267 306.5M270 306.5L279 306.5M306 306.5L312 306.5M321 306.5L369 306.5M390 306.5L753 306.5M801 306.5L807 306.5M236 315.5L281 315.5M314 315.5L368 315.5M386 315.5L716 315.5M719 315.5L749 315.5M800 315.5L809 315.5M232 324.5L292 324.5M304 324.5L709 324.5M721 324.5L724 324.5M739 324.5L757 324.5M793 324.5L811 324.5M228 333.5L705 333.5M747 333.5L762 333.5M792 333.5L810 333.5M225 342.5L723 342.5M750 342.5L765 342.5M780 342.5L789 342.5M792 342.5L801 342.5M222 351.5L285 351.5M288 351.5L717 351.5M774 351.5L780 351.5M783 351.5L789 351.5M219 360.5L285 360.5M291 360.5L342 360.5M348 360.5L726 360.5M777 360.5L783 360.5M216 369.5L282 369.5M291 369.5L339 369.5M348 369.5L732 369.5M214 378.5L283 378.5M289 378.5L340 378.5M352 378.5L733 378.5M212 387.5L281 387.5M293 387.5L341 387.5M359 387.5L740 387.5M210 396.5L282 396.5M291 396.5L345 396.5M366 396.5L369 396.5M372 396.5L738 396.6M208 405.5L280 405.5M289 405.5L367 405.5M388 405.5L640 408.4L733 405.6M207 414.5L279 414.5M291 414.5L378 414.5M420 414.5L558 416.1L618 419L732 414.7M741 414.6L744 414.6M205 423.5L280 423.5M292 423.5L379 423.5M427 423.5L547 424.9L613 429.2L649 428.2L727 423.8M736 423.7L745 423.6M204 432.5L279 432.5M291 432.5L372 432.5M432 432.5L540 433.7L612 439L639 438.6L717 433.1M738 432.7L744 432.6M203 441.5L281 441.5M293 441.5L365 441.5M434 441.5L539 442.7L557 443.9M563 444.4L608 448.2L632 448.3L698 443M206 450.5L284 450.5M290 450.5L350 450.5M449 450.5L536 451.5M566 453.5L611 456.9L638 456.7L665 454.5M677 453.5L683 453M205 459.5L328 459.5M448 459.5L529 460.1M571 462.5L613 465.1L655 463.7M673 462.3L685 461.4M745 459.6L748 459.6M205 468.5L289 468.5M448 468.5L517 468.8M577 471.1L622 472.9L655 471.8M673 470.7L679 470.3M745 468.6L757 468.5M205 477.5L292 477.5M448 477.5L502 477.6M583 479.6L643 480.2L661 479.5M742 477.6L754 477.5M205 486.5L322 486.5M451 486.5L490 486.5M580 487.7L592 488.1M601 488.2L673 487.5M745 486.5L754 486.5M206 495.5L320 495.5M455 495.5L491 495.5M602 496.5L677 496M749 495.5L755 495.5M767 495.5L770 495.5M206 504.5L317 504.5M455 504.5L488 504.5M605 505L680 504.7M758 504.5L764 504.5M770 504.5L782 504.5M207 513.5L312 513.5M459 513.5L486 513.5M606 513.7L618 513.8M636 513.7L678 513.6M741 513.5L744 513.5M762 513.5L771 513.5M208 522.5L307 522.5M463 522.5L481 522.5M607 522.6L616 522.6M640 522.6L667 522.6M736 522.5L739 522.5M775 522.5L787 522.5M209 531.5L299 531.5M467 531.5L473 531.5M485 531.5L494 531.5M608 531.5L614 531.5M650 531.5L659 531.5M761 531.5L767 531.5M773 531.5L788 531.5M211 540.5L286 540.5M484 540.5L499 540.5M607 540.5L622 540.5M727 540.5L730 540.5M778 540.5L784 540.5M212 549.5L278 549.5M485 549.5L494 549.5M617 549.5L629 549.5M722 549.5L743 549.5M214 558.5L271 558.5M586 558.5L592 558.5M619 558.5L640 558.5M712 558.5L736 558.5M907 558.5L910 558.5M216 567.5L270 567.5M591 567.5L609 567.5M621 567.5L642 567.5M705 567.5L735 567.5M792 567.5L801 567.5M216 576.5L267 576.5M603 576.5L621 576.5M630 576.5L645 576.5M693 576.5L741 576.5M753 576.5L777 576.5M795 576.5L798 576.5M816 576.5L831 576.5M846 576.5L873 576.5M903 576.5L906 576.5M909 576.5L912 576.5M921 576.5L924 576.5M927 576.5L930 576.5M218 585.5L269 585.5M611 585.5L635 585.5M641 585.5L644 585.5M677 585.5L734 585.5M746 585.5L749 585.5M764 585.5L770 585.5M824 585.5L833 585.5M839 585.5L887 585.5M221 594.5L272 594.5M617 594.5L644 594.5M680 594.5L731 594.5M743 594.5L758 594.5M797 594.5L812 594.5M824 594.5L827 594.5M833 594.5L890 594.5M224 603.5L275 603.5M623 603.5L650 603.5M686 603.5L728 603.5M740 603.5L752 603.5M755 603.5L764 603.5M830 603.5L833 603.5M851 603.5L878 603.5M887 603.5L899 603.5M228 612.5L279 612.5M630 612.5L660 612.5M717 612.5L720 612.5M747 612.5L753 612.5M765 612.5L768 612.5M849 612.5L855 612.5M858 612.5L873 612.5M231 621.5L279 621.5M639 621.5L657 621.5M235 630.5L283 630.5M658 630.5L670 630.5M784 630.5L790 630.5M865 630.5L871 630.5M239 639.5L284 639.5M314 639.5L320 639.5M671 639.5L677 639.5M683 639.5L719 639.5M728 639.5L740 639.5M770 639.5L776 639.5M836 639.5L839 639.5M863 639.5L869 639.5M243 648.5L273 648.5M303 648.5L321 648.5M807 648.5L834 648.5M858 648.5L876 648.5M248 657.5L272 657.5M299 657.5L323 657.5M803 657.5L830 657.5M857 657.5L875 657.5M253 666.5L277 666.5M304 666.5L325 666.5M778 666.5L844 666.5M850 666.5L877 666.5M258 675.5L282 675.5M306 675.5L324 675.5M768 675.5L882 675.5M264 684.5L279 684.5M306 684.5L324 684.5M756 684.5L882 684.5M270 693.5L285 693.5M312 693.5L327 693.5M750 693.5L885 693.5M276 702.5L285 702.5M738 702.5L882 702.5M286 711.5L289 711.5M715 711.5L877 711.5M701 720.5L869 720.5M697 729.5L862 729.5M696 738.5L855 738.5M699 747.5L846 747.5M699 756.5L765 756.5M795 756.5L801 756.5M804 756.5L837 756.5M703 765.5L745 765.5M805 765.5L820 765.5M696 774.5L717 774.5M813 774.5L822 774.5M806 783.5L809 783.5M519 855.5L522 855.5"/><circle cx="621" cy="441" r="330" fill="url(#gl)"/><path class="route" style="--i:0" pathLength="1" d="M621.2 441.1Q689.8 344.1 807.7 329.1"/><g class="end" style="--i:0"><circle cx="808" cy="329" r="8"/><text x="830" y="337" text-anchor="start">Japan</text></g><path class="route" style="--i:1" pathLength="1" d="M621.2 441.1Q657.0 641.8 821.4 762.3"/><g class="end" style="--i:1"><circle cx="821" cy="762" r="8"/><text x="843" y="770" text-anchor="start">Australia</text></g><path class="route" style="--i:2" pathLength="1" d="M621.2 441.1Q552.9 248.9 360.3 181.9"/><g class="end" style="--i:2"><circle cx="360" cy="182" r="8"/><text x="342" y="166" text-anchor="end">Germany</text></g><path class="route far" style="--i:3" pathLength="1" d="M621.2 441.1Q644.0 243.0 777.6 95.0"/><g class="end" style="--i:3"><text x="794" y="99" text-anchor="start">United States</text></g><circle class="home" cx="621" cy="441" r="13"/><text class="from" x="595" y="451" text-anchor="end">Yunnan</text></svg></figure>
+        <div class="say">
+          <h3>Yunnan Coffee Global Entry</h3>
+          <p>An interactive tool that helps a Yunnan coffee company decide where to sell next.</p>
+          <p class="btns"><a class="btn solid" href="#yunnan-coffee">Case study</a><a class="btn" href="https://yunnan-coffee-global-entry.flaredlaugh2.chatgpt.site">Live tool</a></p>
+        </div>
+      </div>
+    </article>
+
+    <article class="project two" id="p-hr">
+      <div class="stage">
+        <div class="art" style="--img:url(img/tower.webp);--pos:64% 62%"></div>
+        <figure class="shot chart"></figure>
+        <figure class="shot photo"><img src="img/expo.webp" alt="Four people smiling in front of a research poster at an expo" width="1500" height="1000" loading="lazy"><figcaption>At Purdue’s Research Expo</figcaption></figure>
+        <div class="say">
+          <h3>Workforce Retention</h3>
+          <p>A model that predicts which employees may leave, and a business case for doing something about it. It earned a Distinction Award at Purdue’s Fall 2025 Research Expo.</p>
+          <p class="btns"><a class="btn solid" href="#workforce-retention">Case study</a><a class="btn" href="https://github.com/betakappa123/ibm-hr-attrition-case">Code</a></p>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section id="about" class="road">
+    <h2 class="vh">About</h2>
+    <div class="stage">
+      <svg id="axis" aria-hidden="true"><path id="a0"/><path id="a1"/><g id="pegs"></g></svg>
+      <div class="fair">
+        <div class="start">
+          <h3 class="huge">How I got there</h3>
+          <p class="big">I played D1 golf for two years, which is great training for a career in data: long stretches of quiet concentration, followed by finding out exactly how wrong you were.</p>
+        </div>
+        <div class="year">
+          <h4 class="yr">2018</h4>
+          <figure style="--ar:1.499;--h:43vh"><img src="img/golf-2018.webp" alt="Three young golfers and an adult in a pink polo standing arm in arm beside a white fence" width="1024" height="683"><figcaption><b>Moved to the United States</b><span>To pursue an athletic and academic career</span></figcaption></figure>
+        </div>
+        <div class="year">
+          <h4 class="yr">2020</h4>
+          <figure class="duo"><div class="mark"><img style="--ar:1.414" src="img/golf-future-walk.webp" alt="Benjamin Cai pushing a golf cart down the fairway under a white umbrella" width="1000" height="707"><img style="--ar:1.351" src="img/golf-future.webp" alt="Benjamin Cai holding a trophy and a scoreboard at the Future Masters" width="1351" height="1000"></div><figcaption><b>Future Masters</b><span>64 in the second round, the lowest of the tournament</span></figcaption></figure>
+        </div>
+        <div class="year">
+          <h4 class="yr">2021</h4>
+          <figure style="--ar:1.500;--h:43vh"><img src="img/golf-signing.webp" alt="Benjamin Cai signing with Purdue at a table with a Leadbetter Golf Academy cloth, with balloons behind" width="1500" height="1000"><figcaption><b>Committed to Purdue</b></figcaption></figure>
+        </div>
+        <div class="year">
+          <h4 class="yr">2022</h4>
+          <figure style="--ar:1.450;--h:43vh"><img src="img/golf-fjt.webp" alt="Benjamin Cai holding a crystal trophy on a golf course, beside someone in a cream jacket" width="1450" height="1000"><figcaption><b>Florida Junior Tour</b><span>Won it, 1st place</span></figcaption></figure>
+          <figure style="--ar:0.770;--h:47vh"><img src="img/golf-ajga.webp" alt="Benjamin Cai holding a glass trophy at an AJGA prize table" width="924" height="1200"><figcaption><b>AJGA Sung Hyun Park Junior Championship</b><span>3rd place</span></figcaption></figure>
+          <figure style="--ar:0.800;--h:47vh"><img src="img/golf-open.webp" alt="Benjamin Cai holding a U.S. Open plaque beside a lake" width="960" height="1200"><figcaption><b>U.S. Open Local Qualifier</b><span>Shot 66 and qualified</span></figcaption></figure>
+          <figure class="stat"><div class="mark"><div class="logos"><img src="img/logo-rolex.webp" alt="Rolex" width="900" height="500"><img src="img/logo-ajga.webp" alt="American Junior Golf Association" width="358" height="267"></div><div class="num">85</div></div><figcaption><b>Rolex Junior National Rankings</b><span>Where I finished my junior career</span></figcaption></figure>
+        </div>
+        <div class="year last">
+          <h4 class="yr">2022–24</h4>
+          <figure class="duo tall"><div class="mark"><img style="--ar:.955" src="img/golf-purdue.webp" alt="Benjamin Cai mid-swing in a Purdue cap and black polo" width="1320" height="1382"><img style="--ar:.8" src="img/polo.webp" alt="Benjamin Cai in a Purdue golf polo, arms crossed" width="1000" height="1500" loading="lazy"></div><figcaption><b>Purdue Men’s Golf</b><span>Two years of NCAA Division I</span></figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="me" class="about">
+    <div class="pin">
+      <div class="face"><img class="usc fun lines" src="img/usc-fun.webp" alt="Two people blowing kisses at a USC Marshall Business Analytics banner while a third makes a heart shape" width="1120" height="1400" loading="lazy"><img class="usc lines" src="img/usc.webp" alt="Three people in suits beside a USC Marshall Master of Science in Business Analytics banner" width="1120" height="1400" loading="lazy"><canvas id="face" role="img" aria-label="Portrait of Benjamin Cai, drawn from fine lines that settle into a photograph"></canvas></div>
+    </div>
+    <div class="words">
+      <p class="big">Now I’m getting my master’s in business analytics at USC, where I’ve developed a soft spot for good analysis that gets ignored because nobody explained it well.</p>
+      <p>I want to build tools people trust enough to argue with, and help teams get on the same page before the third <span style="white-space:nowrap">follow-up</span> meeting.</p>
+      <img class="usc2 lines" src="img/usc.webp" alt="Three people in suits beside a USC Marshall Master of Science in Business Analytics banner" width="1120" height="1400" loading="lazy">
+      <dl class="facts">
+        <div><dt>USC Marshall</dt><dd>MS in Business Analytics, May 2028. MSBA Core Representative.</dd></div>
+        <div><dt>Purdue University</dt><dd>BS in Business Analytics and Information Management, May 2026.</dd></div>
+        <div><dt>Tools</dt><dd>Python, R, SQL, HTML/CSS, Tableau, Power BI, Excel, BigQuery, Claude Code</dd></div>
+        <div><dt>Languages</dt><dd>English and Mandarin</dd></div>
+      </dl>
+      <p class="big after">We take the program very seriously.</p>
+      <img class="usc2 lines" src="img/usc-fun.webp" alt="Two people blowing kisses at a USC Marshall Business Analytics banner while a third makes a heart shape" width="1120" height="1400" loading="lazy">
+    </div>
+  </section>
+
+  <section id="experience" class="exp">
+    <h2 class="huge">Experience</h2>
+    <div class="path">
+      <svg id="track" aria-hidden="true"><path id="t0"/><path id="t1"/></svg>
+      <ol id="roles">
+        <li><div><h3>AI Enablement Consultant</h3><p class="org">USC Marshall School of Business</p></div><p class="when">Dec 2026 to present</p><p class="what">Working with a student team, faculty mentor, and staff sponsor to identify and implement AI solutions within USC Marshall’s operations.</p></li>
+        <li><div><h3>Alumni &amp; Mentorship Specialist</h3><p class="org">Marshall Business Analytics Student Association</p></div><p class="when">Aug 2026 to present</p><p class="what">Match students with alumni mentors and host the Marshall Alumni Podcast Series.</p><div class="pics one"><img class="lines" src="img/basa.webp" alt="A large group of students smiling on the brick steps of Widney Alumni House" width="1600" height="1067" loading="lazy"></div></li>
+        <li><div><h3>Strategy and Product Intern</h3><p class="org">GeChi Compound Semiconductor</p></div><p class="when">Apr to Sep 2026</p><p class="what">Helped build a cross-border partnership with Purdue for a silicon carbide hub and led the rollout of an AI knowledge base across teams.</p><div class="pics"><img class="lines" src="img/purdue-flags.webp" alt="Two people in blazers in front of a Purdue University backdrop, between two flags" width="1400" height="933" loading="lazy"><img class="lines" src="img/purdue-steps.webp" alt="A group of visitors and hosts on the stone steps of a campus building" width="1400" height="933" loading="lazy"></div></li>
+        <li><div><h3>Quantitative Research Intern</h3><p class="org">iOne Capital Management</p></div><p class="when">Jun to Aug 2025</p><p class="what">Built a deep learning model to forecast gold prices and guide portfolio allocation, and worked with traders to refine execution.</p></li>
+        <li><div><h3>Strategy Analyst Intern</h3><p class="org">Shanghai Mingxin Coating Technology &amp; Engineering</p></div><p class="when">Jun to Aug 2024</p><p class="what">Supported Asia market strategy, using business analytics to help strengthen client partnerships.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="off" class="off">
+    <div id="book" class="book"><div class="stage">
+      <div id="offhead"><h2 class="huge">Off the clock</h2><p class="big">Mostly my friends, Christopher Nolan, and whatever is on repeat.</p></div>
+    <ol id="prints" class="prints">
+      <li><figure><img src="img/book-gameday.webp" alt="A group of friends on a campus lawn, many in cardinal and gold" width="1200" height="900" loading="lazy"><figcaption>Game day. Cardinal was suggested, not enforced.</figcaption></figure></li>
+      <li><figure><img src="img/book-tailgate.webp" alt="Five friends with drinks at a tailgate, standing in the sun in front of a white tent" width="900" height="1200" loading="lazy"><figcaption>The shade was right behind us.</figcaption></figure></li>
+      <li><figure><img src="img/book-butterfly.webp" alt="Three golfers on a green at dusk, holding up a flag with a butterfly on it" width="900" height="1200" loading="lazy"><figcaption>We came for birdies and got a butterfly.</figcaption></figure></li>
+      <li><figure><img src="img/book-beach.webp" alt="A row of friends on wet sand at the beach, all posing differently" width="905" height="1200" loading="lazy"><figcaption>Beach day. No one agreed on a pose.</figcaption></figure></li>
+      <li><figure><img src="img/book-dinner.webp" alt="Six friends around a restaurant table with half-finished plates" width="1200" height="724" loading="lazy"><figcaption>Remembered the photo halfway through dinner.</figcaption></figure></li>
+      <li><figure><img src="img/book-bowling.webp" alt="A selfie of friends at a bowling alley, with an open laptop on a table beside them" width="900" height="1200" loading="lazy"><figcaption>Bowling night. Yes, someone brought a laptop.</figcaption></figure></li>
+      <li><figure><img src="img/book-castle.webp" alt="Seven friends at night in front of a castle lit in orange and purple" width="1200" height="900" loading="lazy"><figcaption>Seven muggles, zero letters.</figcaption></figure></li>
+      <li><figure><img src="img/book-squid.webp" alt="Friends in bright plush squid hats inside a toy workshop" width="900" height="1200" loading="lazy"><figcaption>Squid hats. No further comment.</figcaption></figure></li>
+      <li><figure><img src="img/book-water.webp" alt="A group of friends at a night festival, beside a water refill station" width="1200" height="900" loading="lazy"><figcaption>If we get separated, meet at the water.</figcaption></figure></li>
+    </ol>
+      <canvas id="pincer" aria-hidden="true"></canvas>
+      <canvas id="album" aria-hidden="true"></canvas>
+      <button id="prev" type="button" aria-label="Previous page"></button><button id="next" type="button" aria-label="Next page"></button>
+      <div class="tenet"><h3>Tenet, explained with data</h3><p id="say">Christopher Nolan calls it a temporal pincer: two teams, one problem, opposite ends of time.</p></div>
+      <ol id="steps" aria-label="From data to decision"><li data-x="0">Raw data</li><li data-x=".36">Clean data</li><li data-x=".5">Insight</li><li data-x=".77">Options</li><li data-x="1">Decision</li></ol>
+    </div></div>
+    <div id="music" class="music"><div class="stage">
+      <div class="liner"><h3>On repeat</h3><p>What I kept on this year. A lot of The Marías. I’m fine. <span>Pick a record and I’ll put it on.</span></p></div>
+      <div id="platter" class="tilt" aria-hidden="true"><i class="under"></i></div>
+      <div id="crates">
+        <div class="crate"><ul>
+          <li data-t="5:03" data-c="#8cbdc7" data-id="track/7BRD7x5pt8Lqa1eGYC4dzj"><button type="button" title="CHIHIRO"><img src="img/art-lantern-s.webp" alt="" width="440" height="440" decoding="async"><span class="vh">Put on </span><b class="vh">CHIHIRO</b><span class="vh by">Billie Eilish</span></button></li>
+          <li data-t="5:46" data-c="#d47c3b" data-id="track/2xsTsnA5QOFCnFXdEHGkli"><button type="button" title="STAY HERE 4 LIFE"><img src="img/art-chair-s.webp" alt="" width="440" height="440" decoding="async"><span class="vh">Put on </span><b class="vh">STAY HERE 4 LIFE</b><span class="vh by">A$AP Rocky, Brent Faiyaz</span></button></li>
+          <li data-t="3:54" data-c="#ee657f" data-id="track/5EJA7Rwkeuvm98CZg0XXNO"><button type="button" title="What Would I Do?"><img src="img/art-cloud-s.webp" alt="" width="440" height="440" decoding="async"><span class="vh">Put on </span><b class="vh">What Would I Do?</b><span class="vh by">Strawberry Guy</span></button></li>
+          <li data-t="3:22" data-c="#c87f57" data-id="track/1DFmBjoeQN9DpOVTEewyx0"><button type="button" title="Ojos Tristes"><img src="img/art-roses-s.webp" alt="" width="440" height="440" decoding="async"><span class="vh">Put on </span><b class="vh">Ojos Tristes</b><span class="vh by">Selena Gomez, benny blanco, The Marías</span></button></li>
+          <li data-t="5:20" data-c="#7076c7" data-id="track/7H0ya83CMmgFcOhw0UB6ow"><button type="button" title="Space Song"><img src="img/art-moon-s.webp" alt="" width="440" height="440" decoding="async"><span class="vh">Put on </span><b class="vh">Space Song</b><span class="vh by">Beach House</span></button></li>
+          <li data-t="3:16" data-c="#e9b365" data-id="track/7FAFkQQZFeNwOFzTrSDFIh"><button type="button" title="The Spins"><img src="img/art-carousel-s.webp" alt="" width="440" height="440" decoding="async"><span class="vh">Put on </span><b class="vh">The Spins</b><span class="vh by">Mac Miller, Empire Of The Sun</span></button></li>
+        </ul><i class="floor"></i><i class="side"></i><i class="side r"></i><i class="front"></i></div>
+        <div class="crate"><ul>
+          <li data-t="4:53" data-c="#c79867" data-id="track/1v7ptGUBS2DbbRmfIG0hU2"><button type="button" title="Touch"><img src="img/art-matches-s.webp" alt="" width="440" height="440" decoding="async"><span class="vh">Put on </span><b class="vh">Touch</b><span class="vh by">Cigarettes After Sex</span></button></li>
+          <li data-t="4:14" data-c="#d06d3a" data-id="track/1i2mlzAv7HAAMMSZyUJ2B2"><button type="button" title="collide"><img src="img/art-glass-s.webp" alt="" width="440" height="440" decoding="async"><span class="vh">Put on </span><b class="vh">collide</b><span class="vh by">Łaszewo</span></button></li>
+          <li data-t="3:09" data-c="#c77863" data-id="track/6vjpQIdABqntoe3zPazPec"><button type="button" title="Shabang"><img src="img/art-sparks-s.webp" alt="" width="440" height="440" decoding="async"><span class="vh">Put on </span><b class="vh">Shabang</b><span class="vh by">Drake</span></button></li>
+          <li data-t="3:52" data-c="#a4c777" data-id="track/4gtIYSYu8u2ItBqrhCaChL"><button type="button" title="Paranoia"><img src="img/art-lamps-s.webp" alt="" width="440" height="440" decoding="async"><span class="vh">Put on </span><b class="vh">Paranoia</b><span class="vh by">The Marías</span></button></li>
+          <li data-t="3:35" data-c="#f1b89e" data-id="track/4E0P1xs3JNmsNr5c5nFTZJ"><button type="button" title="Back To Me"><img src="img/art-plane-s.webp" alt="" width="440" height="440" decoding="async"><span class="vh">Put on </span><b class="vh">Back To Me</b><span class="vh by">The Marías</span></button></li>
+          <li data-t="3:01" data-c="#dc834e" data-id="track/4qW3BbQAwZsrnu8a3ZRdyT"><button type="button" title="Self Aware"><img src="img/art-mirror-s.webp" alt="" width="440" height="440" decoding="async"><span class="vh">Put on </span><b class="vh">Self Aware</b><span class="vh by">Temper City</span></button></li>
+        </ul><i class="floor"></i><i class="side"></i><i class="side r"></i><i class="front"></i></div>
+        <div class="crate"><ul>
+          <li data-t="4:44" data-c="#c79a66" data-id="track/2kn0fLwt9QRorHuGdmk6ze"><button type="button" title="No One Noticed"><img src="img/art-balloon-s.webp" alt="" width="440" height="440" decoding="async"><span class="vh">Put on </span><b class="vh">No One Noticed</b><span class="vh by">The Marías, extended Spanish version</span></button></li>
+          <li data-t="4:03" data-c="#72a5c7" data-id="track/05od2qm2MTSKCHxy1GBp5W"><button type="button" title="12 to 12"><img src="img/art-discoball-s.webp" alt="" width="440" height="440" decoding="async"><span class="vh">Put on </span><b class="vh">12 to 12</b><span class="vh by">sombr</span></button></li>
+          <li data-t="2:33" data-c="#c76e93" data-id="track/3B4cjvGlPvyBLNG3AzEgkZ"><button type="button" title="E85"><img src="img/art-neon-s.webp" alt="" width="440" height="440" decoding="async"><span class="vh">Put on </span><b class="vh">E85</b><span class="vh by">Don Toliver</span></button></li>
+          <li data-t="3:41" data-c="#56a4c7" data-id="track/68R0zVUeMJ2C852Ov6d2Mh"><button type="button" title="Go Back"><img src="img/art-summit-s.webp" alt="" width="440" height="440" decoding="async"><span class="vh">Put on </span><b class="vh">Go Back</b><span class="vh by">John Summit, Sub Focus, Julia Church</span></button></li>
+          <li data-t="3:10" data-c="#c73a38" data-id="album/5ftcfTOC3YH5HPIbkfQngX"><button type="button" title="Bass Cannon"><img src="img/art-crank-s.webp" alt="" width="440" height="440" decoding="async"><span class="vh">Put on </span><b class="vh">Bass Cannon</b><span class="vh by">Flux Pavilion, Crankdat remix</span></button></li>
+          <li data-t="2:38" data-c="#cf803c" data-id="track/2gOrSnyYKsJWMrOH9giTkT"><button type="button" title="Chaos Theory"><img src="img/art-bear-s.webp" alt="" width="440" height="440" decoding="async"><span class="vh">Put on </span><b class="vh">Chaos Theory</b><span class="vh by">GRiZ, Wooli</span></button></li>
+        </ul><i class="floor"></i><i class="side"></i><i class="side r"></i><i class="front"></i></div>
+      </div>
+      <div aria-hidden="true"><div class="rec tilt"><div class="vinyl"><img alt=""><canvas></canvas></div><i class="hub"></i><i class="shine"></i></div><div class="rec tilt"><div class="vinyl"><img alt=""><canvas></canvas></div><i class="hub"></i><i class="shine"></i></div></div>
+      <div class="tilt armbox" aria-hidden="true"><svg id="arm" viewBox="-150 -150 300 300"><g transform="translate(97 -80)"><circle class="base" r="13"/><circle class="base" r="7.5"/><g transform="translate(6 0)"><path class="cast" d="M-30 5H101"/><path class="tube" d="M-28 0H90"/><path class="weight" d="M-31 -4.6h13v9.2h-13z"/><path class="head" d="M88 -2.6 102 -1.7 103 2.2 88 2.8Z"/><circle class="tip" cx="100" cy="0" r="1.5"/></g></g></svg></div>
+      <div id="now" class="off" aria-live="polite" hidden><p><b></b><span></span></p><a class="btn" target="_blank" rel="noopener">Listen on Spotify</a></div>
+    </div></div>
+  </section>
+
+  <section id="hello" class="hello">
+    <div class="stage">
+      <h2 class="huge">Say hello</h2>
+      <ul class="links">
+        <li><span>Email</span><b id="mail">ruyicai@usc.edu</b><button id="copy" class="btn" type="button">Copy</button></li>
+        <li><span>LinkedIn</span><b>linkedin.com/in/bcai01</b><a class="btn" href="https://www.linkedin.com/in/bcai01/">Open</a></li>
+        <li><span>GitHub</span><b>github.com/betakappa123</b><a class="btn" href="https://github.com/betakappa123">Open</a></li>
+      </ul>
+      <svg id="flag" viewBox="0 0 60 200" aria-hidden="true"><path class="pole" d="M8 196V6"/><path id="cloth" d="M8 8 L50 20 L8 34Z"/></svg>
+      <footer><span>Benjamin Cai, 2026</span><button id="replay" type="button">Replay the shot</button></footer>
+    </div>
+  </section>
+</main>
+
+<dialog id="case" aria-labelledby="case-t"><div id="casein"></div></dialog>
+
+<template id="nba-analytics-dashboard" data-img="img/court.webp" data-pos="50% 0%" data-next="yunnan-coffee">
+  <h2>NBA Analytics Dashboard</h2>
+  <p class="big">How much is a bench player really worth, and when does it matter?</p>
+  <img src="img/shot-bench2.webp" alt="Chart of NBA bench players. Higher means more value, further right means more close-game minutes." width="1190" height="690">
+  <div class="cols">
+    <div><h3>What it does</h3><p>Each dot is a bench player. Higher means more value than a replacement player, and further right means the coach trusts them with more close-game minutes. You can filter by season, team, situation and opponent, or put players side by side.</p></div>
+    <div><h3>Why it’s useful</h3><p>The interesting players are the ones where the two disagree: people who add value but rarely play late, and people who play late more than their numbers suggest.</p></div>
+    <div><h3>My part</h3><p>I worked on every part of it with my team for the USC MSBA Sports Analytics Case Competition.</p></div>
+  </div>
+  <p class="btns"><a class="btn solid" href="https://yongguan0702.github.io/bench-explorer/">Open the dashboard</a><a class="btn" href="https://github.com/wsamuels-usc/12-26-MSBA-Sports-Case-Comp">See the code</a></p>
+</template>
+<template id="yunnan-coffee" data-img="img/terraces.webp" data-next="workforce-retention">
+  <h2>Yunnan Coffee Global Entry</h2>
+  <p class="big">Where should a Yunnan coffee company sell next?</p>
+  <img src="img/shot-yunnan.webp" alt="The tool’s executive scorecard, comparing export markets under one scenario" width="1400" height="1050">
+  <div class="cols">
+    <div><h3>What it does</h3><p>It compares export markets on demand, sales channels, cost and risk. You can change the price, volume or tariff for a market and see what happens to profit and to the ranking.</p></div>
+    <div><h3>What it says</h3><p>No market is ready for a full launch yet. Australia comes out ahead, but the tool still asks you to check real buyer demand before committing any coffee.</p></div>
+    <div><h3>My part</h3><p>I helped build it with my team for a decision analytics course at USC.</p></div>
+  </div>
+  <p class="btns"><a class="btn solid" href="https://yunnan-coffee-global-entry.flaredlaugh2.chatgpt.site">Open the tool</a><a class="btn" href="https://www.youtube.com/watch?v=_ebX7scGW8w">Watch the demo</a><a class="btn" href="https://github.com/betakappa123/cpg-global-entry-strategy">See the code</a></p>
+</template>
+<template id="workforce-retention" data-img="img/tower.webp" data-next="nba-analytics-dashboard">
+  <h2>Workforce Retention</h2>
+  <p class="big">Who might leave, and is it worth doing something about it?</p>
+  <figure class="chart"></figure>
+  <div class="cols">
+    <div><h3>What it does</h3><p>It compares several prediction models on a public practice dataset from IBM, then turns the predictions into a cost and savings scenario a manager can adjust.</p></div>
+    <div><h3>What it says</h3><p>Working overtime had the strongest link with leaving. The project also shows where the model is weaker, such as for older employees, so nobody treats it as the final word.</p></div>
+    <div><h3>Where it went</h3><p>It was presented at Purdue’s Fall 2025 Research Expo and earned a Distinction Award.</p></div>
+  </div>
+  <p class="btns"><a class="btn solid" href="https://github.com/betakappa123/ibm-hr-attrition-case">See the code</a></p>
+</template>
+
+<script src="surface.js"></script>
+<script src="main.js"></script>
+<script src="book.js"></script>
+<script src="pincer.js"></script>
+<script src="record.js"></script>
+</body>
+</html>
