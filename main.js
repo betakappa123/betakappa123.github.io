@@ -79,10 +79,9 @@ const measure = () => {
     S(M.book.y - vh * .35, { dim: .4, bx: small ? .5 : .67, by: small ? .43 : .38, D: 1.4, R: small ? 1.4 : 2.2, o: 0, s: .3, w: 1 }),
     S(M.book.y + vh * .8, { dim: .46, bx: small ? .5 : .67, by: small ? .33 : .38, D: 2.3, R: small ? 1.9 : 3.4, o: 0, s: .3, w: 1 }),        // the surface sinks under the album
     S(M.book.y + M.book.h - vh * 1.02, { dim: .46, bx: small ? .5 : .67, by: small ? .33 : .38, D: 2.3, R: small ? 1.9 : 3.4, o: 0, s: .3, w: 1 }),
-    S(M.music.y - vh * .5, { dim: .4, bx: small ? .46 : .755, by: small ? -.1 : -.08, D: 1.6, R: small ? 1.6 : 2.6, o: 0, s: 1, w: 1 }),               // the ball drops in as the record's spindle
-    S(M.music.y, { dim: .46, bx: small ? .46 : .755, by: small ? .395 : .44, D: 2, R: small ? 1.7 : 3, s: small ? .8 : 1.1 }),
-    S(M.music.y + M.music.h - vh, { dim: .46, bx: small ? .46 : .755, by: small ? .395 : .44, D: 2, R: small ? 1.7 : 3, s: small ? .8 : 1.1, lin: 1 }),   // then rides up with it
-    S(M.music.y + M.music.h - vh * .6, { dim: .42, bx: small ? .46 : .755, by: small ? -.005 : .04, D: 1.8, R: 2.4, s: small ? .8 : 1.1 }),
+    S(M.music.y - vh * .5, { dim: .42, bx: small ? .5 : .2, by: small ? .8 : .7, D: 1.3, R: small ? 1.5 : 2.2, o: .6, s: .7, w: 1 }),
+    S(M.music.y, { dim: .5, bx: small ? .5 : .06, by: small ? .86 : .71, D: 1.5, R: small ? 1.4 : 2.4, s: small ? .7 : .95, lin: 1 }),                 // the ball is the head of the radio's needle (see head, below)
+    S(M.music.y + M.music.h - vh, { dim: .5, bx: small ? .5 : .94, by: small ? .86 : .71, D: 1.5, R: small ? 1.4 : 2.4, s: small ? .7 : .95 }),
     S(C0 - vh * .05, { pitch: .16, cy: 3.4, amp: .2, m: 0, dim: .8, dawn: .55, bx: small ? .08 : .93, by: small ? .47 : .9, D: .5, R: .8, s: .8 }),
     S(C1, { pitch: .1, cy: 3.2, amp: .14, m: 0, dim: .85, dawn: 1, bx: small ? .72 : .74, by: small ? .47 : .64, D: .5, R: .62, s: .7 }),
   ].sort((a, b) => a.at - b.at);
@@ -105,7 +104,7 @@ const trackPoint = y => {                                                       
 const ptr = { x: .5, y: .5, on: 0, tx: .5, ty: .5, d: 0 };
 addEventListener('pointermove', e => { ptr.tx = e.clientX / vw; ptr.ty = e.clientY / innerHeight; ptr.on = e.pointerType === 'mouse' ? 1 : .6; ptr.at = performance.now(); }, { passive: true });
 document.addEventListener('pointerleave', () => { ptr.on = 0; });
-addEventListener('recorddown', () => { if (sf && !calm) sf.s.rip = [sf.s.ball[0], sf.s.ball[1], 0, .8]; });
+addEventListener('beat', e => { if (sf && !calm) sf.s.rip = [sf.s.ball[0], sf.s.ball[1], 0, e.detail]; });
 addEventListener('pointerdown', e => { if (sf && !e.target.closest('button,a,dialog') && !calm) { const q = sf.ray(e.clientX / vw, e.clientY / innerHeight); sf.s.rip = [q[0], q[1], 0, sf.s.m > .5 ? .7 : .4]; } });
 
 /* ---------- portrait made of lines ---------- */
@@ -163,6 +162,7 @@ const frame = now => {
 
   /* surface and ball */
   let bx = st.bx * vw, by = st.by * vh, bs = st.s, bo = st.o;
+  const head = window.head, held = () => { if (head) { bx = mix(bx, head[0], head[2]); by = mix(by, head[1], head[2]); } }; held();
   if (st.track > 0) { const q = trackPoint(sy); bx = mix(bx, q[0], st.track); by = mix(by, q[1], st.track); $('#t1').style.strokeDashoffset = M.len - q[2];
     const line = sy + by - M.track.y; roles.forEach((r, i) => r.classList.toggle('on', line > M.ys[i] - 60 || calm)); }
   else $('#t1').style.strokeDashoffset = sy > M.track.y ? 0 : M.len;
@@ -173,9 +173,9 @@ const frame = now => {
     const sunk = drop < 0 ? .15 : drop < 1 ? .15 : 1 - Math.exp(-(T - (frame.land ?? -9)) * 5) * Math.cos((T - (frame.land ?? -9)) * 9);
     const d0 = st.D * sunk * Math.max(bo, st.w), dep = d0 * (1 + hole * 1.2), q = sf.ray(bx / vw, by / vh, -d0); s.ball = [q[0], q[1], dep, st.R]; const c = sf.ray(ptr.x, ptr.y);
     s.cur = [c[0], c[1], ptr.d * mix(.75, .9, st.m) * (1 - .4 * st.track), mix(1.25, 1.5, st.m)]; s.rip[2] += dt; s.pin = window.pin || [0, 1, 0, 0];
-    if (!cover) { for (const n in base) col[n] = base[n].map((v, i) => mix(v, dawn[n][i], st.dawn)); const h = window.hue; if (h) for (const [n, q, lum] of tint) col[n] = col[n].map((v, i) => mix(v, h[i] * lum, h[3] * q));      // the record on the player lights the room
+    if (!cover) { for (const n in base) col[n] = base[n].map((v, i) => mix(v, dawn[n][i], st.dawn)); const h = window.hue; if (h) for (const [n, q, lum] of tint) col[n] = col[n].map((v, i) => mix(v, h[i] * lum, h[3] * q));      // the song in the middle lights the room
       sf.draw(col); }
-    const r = sf.project(q[0], sf.height(q[0], q[1]) + .08, q[1]); bx = r[0] * vw; by = r[1] * vh;
+    const r = sf.project(q[0], sf.height(q[0], q[1]) + .08, q[1]); bx = r[0] * vw; by = r[1] * vh; held();
   }
   const fall = drop < 0 ? -60 : drop < 1 ? mix(-60, by, drop * drop) : by;
   const gone = hole > 0 ? 1 - ease(hole) : 1;
