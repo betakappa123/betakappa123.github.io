@@ -35,7 +35,7 @@ $$('.chart').forEach(chart);
 let vw, vh, M = {}, stops = [];
 const page = el => { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top + scrollY, w: r.width, h: r.height }; };
 const cards = $$('.card').map(el => ({ el, pic: $('.pic', el), txt: $('.txt', el), last: -1 }));
-const road = { el: $('.road'), row: $('.fair'), figs: $$('.fair figure').map(el => ({ el, img: $('.mark,img,.num', el) })), years: $$('.year').map(el => ({ el, yr: $('.yr', el) })) }, usc = $('.face .usc'), prints = $$('.lines:not(.usc)').map(el => ({ el }));
+const road = { el: $('.road'), row: $('.fair'), figs: $$('.fair figure').map(el => ({ el, img: $('.mark,img,.num', el) })), years: $$('.year').map(el => ({ el, yr: $('.yr', el) })) }, prints = $$('.lines').map(el => ({ el }));
 const roles = $$('#roles li');
 const measure = () => {
   vw = root.clientWidth; vh = innerHeight;
@@ -46,7 +46,7 @@ const measure = () => {
   M.letters = letters.map(e => { const r = page(e); return [r.x + r.w / 2, r.y - off + r.h * .45, r.h]; });
   M.words = words.map(e => { const r = page(e); return [r.x + r.w / 2, r.y - off + r.h / 2]; });
   M.hero = hs; for (const k of ['projects', 'about', 'me', 'experience', 'off', 'book', 'music', 'hello']) M[k] = page($('#' + k));
-  prints.forEach(p => { p.box = page(p.el); p.last = -1; }); M.facts = page($('.facts'));
+  prints.forEach(p => { p.box = page(p.el); p.last = -1; });
   road.box = page(road.el); road.run = run; road.figs.forEach(f => { f.x = f.el.offsetLeft + f.el.offsetParent.offsetLeft; f.w = f.el.offsetWidth; f.last = -1; });
   road.pad = parseFloat(getComputedStyle(road.row).paddingLeft);
   road.years.forEach(g => { g.x = g.el.offsetLeft; g.w = g.el.offsetWidth; g.lw = g.yr.offsetWidth; });
@@ -216,7 +216,6 @@ const frame = now => {
   if (!calm) {
     prints.forEach(p => { const { y, h } = p.box, v = sy + vh; if (v < y - 80 || sy > y + h + 80) return; const o = ease(seg(v, y + vh * .04, y + vh * .5)); if (o === p.last) return; p.last = o;
       p.el.classList.toggle('cut', o < .997); p.el.style.setProperty('--o', o.toFixed(4)); p.el.style.transform = o < 1 ? `perspective(1200px) rotateX(${((1 - o) * 26).toFixed(2)}deg)` : ''; });
-    [[usc, M.facts.y - vh * .66]].forEach(([el, at]) => { const o = ease(seg(sy, at, at + vh * .32)); if (o === el.last) return; el.last = o; el.classList.toggle('cut', o < .997); el.style.setProperty('--o', o.toFixed(4)); el.style.visibility = o ? 'visible' : 'hidden'; });
   }
 
   /* portrait */
