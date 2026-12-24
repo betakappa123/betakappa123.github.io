@@ -95,12 +95,11 @@ main{position:relative;z-index:1}
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,110px);padding:0 var(--pad);margin-top:20vh}
 .pin{position:relative}.face{position:sticky;top:0;height:100vh;display:grid;place-items:center}.face>*{grid-area:1/1}
-#face,.face .usc{width:min(100%,calc(82vh*.8));aspect-ratio:4/5;display:block}.face .usc{z-index:1;object-fit:cover;visibility:hidden}.face .fun{z-index:2}.usc2{display:none}
+#face,.face .usc{width:min(100%,calc(82vh*.8));aspect-ratio:4/5;display:block}.face .usc{z-index:1;object-fit:cover;visibility:hidden}.usc2{display:none}
 .lines{--g:16px;transform-origin:50% 100%;border-radius:8px}
-.words{padding:34vh 0 78vh;max-width:660px}.words>.big{margin-bottom:34vh}
+.words{padding:34vh 0 44vh;max-width:660px}.words>.big{margin-bottom:34vh}
 .words>p:not(.big){font-size:clamp(19px,1.6vw,23px);line-height:1.5;margin-bottom:1.1em;text-wrap:pretty}
 .facts{margin-top:22vh}.facts div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:6px 24px;padding:18px 0;border-top:1px solid var(--hair)}.facts div:last-child{border-bottom:1px solid var(--hair)}
-.words>.after{margin:34vh 0 0}
 dt{font-weight:600}dd{color:var(--soft)}
 
 /* experience */
@@ -115,7 +114,7 @@ dt{font-weight:600}dd{color:var(--soft)}
 .todo{color:var(--gold);font-style:normal}
 .pics{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:26px}.pics.one{grid-column:2/-1;grid-template-columns:minmax(0,1fr)}.pics.one img{border-radius:8px}
 
-/* off the clock: the photobook on the left, the wall of covers on the right */
+/* in my free time: the photobook on the left, the wall of covers on the right */
 .off{padding:0 0 8vh}.duo{display:grid}.duo>*{grid-area:1/1;min-width:0}
 #offhead{position:absolute;left:var(--pad);top:clamp(72px,10.5vh,118px);width:50vw}#offhead .huge{font-size:clamp(42px,min(5.6vw,12vh),94px);white-space:nowrap}#offhead .big{margin-top:12px;font-size:clamp(17px,1.35vw,21px);color:var(--soft)}
 #album{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -130,7 +129,7 @@ dt{font-weight:600}dd{color:var(--soft)}
 #now{margin-top:16px;width:calc(5*var(--t) + 4*var(--g));min-height:80px;display:flex;align-items:center;justify-content:space-between;gap:16px}#now p{line-height:1.35}#now b{display:block;font-weight:500;font-size:19px}#now span{color:var(--soft)}#now .btn{flex:none}#now iframe{display:block;width:100%;height:80px;border:0;border-radius:12px;color-scheme:normal;background:#282828}#slot,#now.spotify :is(p,.btn){display:none}
 /* the same section without motion or WebGL: a plain grid of photos, then the covers */
 .flat .duo{display:block}.flat .prints{position:static;width:auto;height:auto;overflow:visible;clip-path:none;columns:3 260px;column-gap:22px;padding:0 var(--pad)}
-.flat .prints li{break-inside:avoid;padding-bottom:26px}.prints figure{margin:0}.flat .prints img{width:100%;border:9px solid #f2ecdf}.flat .prints figcaption{font:30px/1 Hand,cursive;padding-top:12px}
+.flat .prints li{break-inside:avoid;padding-bottom:26px}.prints figure{margin:0}.flat .prints img{width:100%;border:9px solid #f2ecdf}
 .flat .book,.flat .book .stage{height:auto!important;position:relative;overflow:visible}.flat #album,.flat .book button{display:none}.flat #offhead{position:static;width:auto;padding:18vh var(--pad) 6vh}
 .flat .wall{position:static;justify-self:auto;width:auto;height:auto;margin:0;padding:6vh var(--pad);--t:min(110px,calc((100vw - 2*var(--pad) - 4*var(--g))/5))}
 
@@ -163,7 +162,7 @@ dialog[open]{animation:open .7s cubic-bezier(.2,.75,.2,1)}@keyframes open{from{c
   #name{white-space:normal}
   .intro{bottom:46px}
   .work{height:auto}.work .stage{height:100svh;min-height:560px;position:relative}.work .huge{top:76px;font-size:44px}.cards{flex-direction:column;top:142px;bottom:34px;gap:10px;perspective:none}.pic{background:linear-gradient(0deg,#07110ef0 2%,#07110ea6 52%,#07110e30),var(--img) var(--pos)/cover}.txt{gap:5px;bottom:14px}.txt h3{font-size:24px}.txt>span{font-size:15px;line-height:1.38}.txt em{padding:8px 0 3px;font-size:14px}
-  .words>.after{margin:16vh 0 0}.fair{gap:56px}.year{gap:30px}.start{width:82vw}.start .big{margin-top:3vh}.fair figure{width:min(calc(var(--h)*var(--ar)*.86),80vw)}.fair figcaption{font-size:15px;padding-top:10px}
+  .fair{gap:56px}.year{gap:30px}.start{width:82vw}.start .big{margin-top:3vh}.fair figure{width:min(calc(var(--h)*var(--ar)*.86),80vw)}.fair figcaption{font-size:15px;padding-top:10px}
   .snaps{grid-template-columns:minmax(0,1fr)}.cbody .chart{font-size:12.5px;--c1:13.4em;--c3:3.2em;padding:16px 14px}
   .face .usc{display:none}.usc2{display:block;margin:2.2em 0 0}.pics{grid-template-columns:minmax(0,1fr);margin-top:14px}.pics.one{grid-column:1}.fair .duo{--h:23.5vh}.duo .mark{flex-direction:column;gap:10px}.fair .tall{--h:40vh}.tall .mark{flex-direction:row}.globe{font-size:44px}
   .about{grid-template-columns:minmax(0,1fr);margin-top:8vh}.pin{height:150vh}.words{padding:6vh 0 14vh}.words>.big{margin-bottom:1.2em}.facts{margin-top:8vh}
@@ -177,6 +176,7 @@ dialog[open]{animation:open .7s cubic-bezier(.2,.75,.2,1)}@keyframes open{from{c
 .still .hero,.still .work,.still .hello{height:auto}.still .stage{position:relative}
 .still #line{position:relative;padding:20vh 0}.still .hero .stage{height:auto;min-height:100vh}.still #name{position:relative;left:0;right:0;margin:0 var(--pad)}.still .hero .intro{position:relative;bottom:auto;margin-top:34vh}
 .still .road{height:auto!important}.still .road .stage{height:auto}.still #axis{display:none}.still .fair{position:static;width:auto;flex-wrap:wrap;gap:8vh 0;padding:12vh var(--pad)}.still .start,.still .year{width:100%}.still .year{height:auto;flex-wrap:wrap;padding:0}.still .yr{position:static;width:100%}.still .fair figcaption{position:static;width:auto;max-width:300px}.still.past #ball{visibility:hidden}.still .face .usc{display:none}.still .usc2{display:block;margin:2.2em 0 0}.still .words{padding-bottom:20vh}
+@media(max-width:480px){#bar nav a span:first-child{display:none}#bar nav a span:last-child{display:inline-block}#bar nav a span::first-letter{text-transform:uppercase}}
 /* very short windows, such as a phone on its side */
 @media(min-width:821px) and (max-height:520px){
   .work .huge,#offhead .huge{font-size:34px}.work .huge,#offhead{top:58px}.cards{top:108px;bottom:7vh}.card .txt>span,#offhead .big,.wall h3,.wall>p,#covers .hint{display:none}.txt h3{font-size:22px}

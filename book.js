@@ -2,7 +2,7 @@
 {
 const $ = s => document.querySelector(s), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, k) => a + (b - a) * k;
 const seg = (x, a, b) => clamp((x - a) / (b - a)), ease = k => k * k * (3 - 2 * k), out = k => 1 - Math.pow(1 - k, 3);
-const root = document.documentElement, road = $('#book'), cv = $('#album'), head = $('#offhead'), imgs = [...document.querySelectorAll('#prints img')], says = [...document.querySelectorAll('#prints figcaption')].map(e => e.textContent);
+const root = document.documentElement, road = $('#book'), cv = $('#album'), head = $('#offhead'), imgs = [...document.querySelectorAll('#prints img')];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const gl = calm ? null : cv.getContext('webgl2', { antialias: true, alpha: true });
 const flat = () => { root.classList.add('flat'); };                                     // no motion or no WebGL: the same photos as a plain grid
@@ -10,41 +10,23 @@ if (!gl) flat(); else start();
 
 function start() {
 /* ---------- pages, painted once: 1000 units wide, 1250 tall ---------- */
-const small = innerWidth < 820, TW = small ? 800 : 1100, TH = TW * 1.25, INK = '#f0e9d8', HAND = '"Hand", cursive';
+const small = innerWidth < 820, TW = small ? 800 : 1100, TH = TW * 1.25, HAND = '"Hand", cursive';
 const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const grain = (() => { const c = canvas(256, 256), g = c.getContext('2d'), d = g.createImageData(256, 256); for (let i = 0; i < d.data.length; i += 4) { d.data[i] = d.data[i + 1] = d.data[i + 2] = 255 * (rnd() > .5); d.data[i + 3] = rnd() ** 3 * 255; } g.putImageData(d, 0, 0); return c; })();
 const sheet = (bg, fn) => { const c = canvas(TW, TH), g = c.getContext('2d'); g.scale(TW / 1000, TW / 1000); g.fillStyle = bg; g.fillRect(0, 0, 1000, 1250); g.globalAlpha = .055; g.fillStyle = g.createPattern(grain, 'repeat'); g.fillRect(0, 0, 1000, 1250); g.globalAlpha = 1; fn(g); return c; };
-const pencil = (g, fn) => {                                                             // white pencil: drawn on its own layer, then worn away a little by the paper grain
-  const c = canvas(TW, TH), p = c.getContext('2d'); p.scale(TW / 1000, TW / 1000); p.strokeStyle = p.fillStyle = INK; p.lineWidth = 4.6; p.lineCap = p.lineJoin = 'round'; fn(p);
-  p.globalCompositeOperation = 'destination-out'; p.globalAlpha = .34; p.fillStyle = p.createPattern(grain, 'repeat'); p.fillRect(0, 0, 1000, 1250); g.drawImage(c, 0, 0, 1000, 1250); };
-const wrap = (p, parts, max) => parts.flatMap(t => {                                     // even lines, never wider than the space beside the photo
-  const w = t.split(' '), fill = m => { const r = ['']; for (const k of w) { const n = r[r.length - 1] ? r[r.length - 1] + ' ' + k : k; p.measureText(n).width <= m || !r[r.length - 1] ? r[r.length - 1] = n : r.push(k); } return r; }, best = fill(max).length; let m = max; while (best > 1 && m > 100 && fill(m - 20).length === best) m -= 20; return fill(m); });
-const write = (p, lines, x, y, size, rot = 0, align = 'left', max = 930 - x) => { p.save(); p.translate(x, y); p.rotate(rot); p.font = `${size}px ${HAND}`; p.textAlign = align; p.textBaseline = 'alphabetic'; wrap(p, lines, max).forEach((t, i) => { p.fillText(t, 0, i * size * .82); p.lineWidth = 1.1; p.strokeText(t, 0, i * size * .82); }); p.restore(); };
 const corner = (g, x, y, a, s) => { g.save(); g.translate(x, y); g.rotate(a); g.shadowColor = '#000a'; g.shadowBlur = 8; g.shadowOffsetY = 3; const f = g.createLinearGradient(0, 0, s * .6, s * .6); f.addColorStop(0, '#a67c37'); f.addColorStop(.7, '#dcb877'); f.addColorStop(1, '#f1d6a2'); g.fillStyle = f; g.beginPath(); g.moveTo(-7, -7); g.lineTo(s, -7); g.lineTo(-7, s); g.fill(); g.restore(); };
 const corners = (g, w, h, s) => { corner(g, -w / 2, -h / 2, 0, s); corner(g, w / 2, -h / 2, Math.PI / 2, s); corner(g, w / 2, h / 2, Math.PI, s); corner(g, -w / 2, h / 2, -Math.PI / 2, s); };
-const print = (g, k, cx, cy, w, deg, crop = [0, 0, 1, 1]) => {                          // a photo with a paper border, held by four gold corners
-  const i = imgs[k], sx = i.naturalWidth * crop[0], sy = i.naturalHeight * crop[1], sw = i.naturalWidth * (crop[2] - crop[0]), sh = i.naturalHeight * (crop[3] - crop[1]), b = 20, iw = w - 2 * b, ih = iw * sh / sw, h = ih + 2 * b, a = deg * Math.PI / 180;
-  g.save(); g.translate(cx, cy); g.rotate(a); g.shadowColor = '#000b'; g.shadowBlur = 26 * TW / 1000; g.shadowOffsetY = 9 * TW / 1000; g.fillStyle = '#f2ecdf'; g.fillRect(-w / 2, -h / 2, w, h); g.shadowColor = '#0000'; g.drawImage(i, sx, sy, sw, sh, -iw / 2, -ih / 2, iw, ih); corners(g, w, h, 74); g.restore();
-  return { gl: [cx / 1000, cy / 1000, iw / 2000, ih / 2000], rot: [Math.cos(a), Math.sin(a)], at: (u, v) => { const x = (u - .5) * iw, y = (v - .5) * ih; return [cx + x * Math.cos(a) - y * Math.sin(a), cy + x * Math.sin(a) + y * Math.cos(a)]; } }; };
+const print = (g, k, cx, cy, w, deg) => {                          // a photo with a paper border, held by four gold corners
+  const i = imgs[k], b = 20, iw = w - 2 * b, ih = iw * i.naturalHeight / i.naturalWidth, h = ih + 2 * b, a = deg * Math.PI / 180;
+  g.save(); g.translate(cx, cy); g.rotate(a); g.shadowColor = '#000b'; g.shadowBlur = 26 * TW / 1000; g.shadowOffsetY = 9 * TW / 1000; g.fillStyle = '#f2ecdf'; g.fillRect(-w / 2, -h / 2, w, h); g.shadowColor = '#0000'; g.drawImage(i, -iw / 2, -ih / 2, iw, ih); corners(g, w, h, 74); g.restore();
+  return { gl: [cx / 1000, cy / 1000, iw / 2000, ih / 2000], rot: [Math.cos(a), Math.sin(a)] }; };
 const well = (g, w, h, cx, cy, r, deep, gap, width) => { g.lineWidth = width; for (let y = -deep; y < h + gap; y += gap) { g.beginPath(); for (let x = 0; x <= w; x += 6) { const q = ((x - cx) ** 2 + (y - cy) ** 2) / (r * r); g.lineTo(x, y + deep / Math.pow(1 + q, 1.25)); } g.stroke(); } };
 const PAPER = '#2c2d28';
 const page = fn => { let info; const c = sheet(PAPER, g => { info = fn(g); }); return { c, ...info }; };
-const lines = k => says[k].split(/(?<=\.) /);
-const spots = [
-  () => page(g => { const p = print(g, 0, 500, 455, 890, -1.6); pencil(g, q => write(q, lines(0), 110, 925, 104, -.02)); return p; }),
-  () => page(g => { const p = print(g, 1, 545, 500, 660, 1.5); pencil(g, q => { write(q, lines(1), 170, 1065, 108, -.015); q.beginPath(); q.moveTo(120, 940); q.bezierCurveTo(60, 780, 40, 480, 170, 330); q.moveTo(120, 362); q.lineTo(174, 324); q.lineTo(182, 392); q.stroke(); }); return p; }),
-  () => page(g => { const p = print(g, 2, 455, 500, 670, -1.4); pencil(g, q => { write(q, lines(2), 120, 1070, 106, -.02);
-    q.save(); q.translate(880, 330); q.rotate(.35); for (const s of [1, -1]) { q.save(); q.scale(s, 1); q.beginPath(); q.moveTo(4, 0); q.bezierCurveTo(20, -78, 92, -84, 76, -26); q.bezierCurveTo(70, 0, 30, 6, 4, 6); q.moveTo(6, 10); q.bezierCurveTo(46, 14, 72, 34, 50, 60); q.bezierCurveTo(34, 76, 14, 44, 4, 20); q.moveTo(2, -10); q.quadraticCurveTo(8, -36, 24, -46); q.stroke(); q.restore(); } q.lineWidth = 8; q.beginPath(); q.moveTo(0, -10); q.lineTo(0, 34); q.stroke(); q.restore();
-    q.setLineDash([3, 17]); q.beginPath(); q.moveTo(868, 400); q.bezierCurveTo(800, 560, 960, 600, 880, 760); q.bezierCurveTo(850, 820, 800, 830, 812, 900); q.stroke(); q.setLineDash([]); }); return p; }),
-  () => page(g => { const p = print(g, 3, 500, 760, 880, 1.2, [0, .33, 1, .92]); pencil(g, q => { write(q, lines(3), 100, 165, 106, -.02, 'left', 640); q.save(); q.translate(850, 165); q.beginPath(); q.arc(0, 0, 40, 0, 7); for (let i = 0; i < 10; i++) { const a = i / 10 * 6.283 + .1; q.moveTo(Math.cos(a) * 58, Math.sin(a) * 58); q.lineTo(Math.cos(a) * (76 + i % 2 * 12), Math.sin(a) * (76 + i % 2 * 12)); } q.stroke(); q.restore(); }); return p; }),
-  () => page(g => { const p = print(g, 4, 500, 420, 910, -1.3); pencil(g, q => write(q, lines(4), 120, 880, 112, -.015)); return p; }),
-  () => page(g => { const p = print(g, 5, 440, 490, 660, 1.2), l = p.at(.93, .74); pencil(g, q => { write(q, lines(5), 100, 1050, 100, -.015, 'left', 760); q.beginPath(); q.moveTo(905, 1010); q.bezierCurveTo(950, 930, 940, 800, l[0] + 34, l[1] + 8); q.moveTo(l[0] + 78, l[1] - 26); q.lineTo(l[0] + 30, l[1] + 6); q.lineTo(l[0] + 72, l[1] + 52); q.stroke(); }); return p; }),
-  () => page(g => { const p = print(g, 6, 500, 770, 890, -1.2); pencil(g, q => { write(q, lines(6), 110, 215, 116, -.02, 'left', 560); for (const [x, y, s] of [[800, 130, 30], [890, 210, 18], [730, 235, 14]]) { q.beginPath(); for (let i = 0; i < 4; i++) { const a = i * Math.PI / 4; q.moveTo(x - Math.cos(a) * s, y - Math.sin(a) * s); q.lineTo(x + Math.cos(a) * s, y + Math.sin(a) * s); } q.stroke(); } }); return p; }),
-  () => page(g => { const p = print(g, 7, 540, 510, 690, 1.8); pencil(g, q => write(q, lines(7), 120, 1095, 108, -.015)); return p; }),
-  () => page(g => { const p = print(g, 8, 500, 440, 890, -1.5); pencil(g, q => { write(q, lines(8), 110, 940, 112, -.015, 'left', 640); q.save(); q.translate(850, 1010); q.beginPath(); q.moveTo(0, -62); q.bezierCurveTo(22, -20, 44, 4, 44, 34); q.bezierCurveTo(44, 88, -44, 88, -44, 34); q.bezierCurveTo(-44, 4, -22, -20, 0, -62); q.moveTo(-20, 40); q.quadraticCurveTo(-16, 60, 4, 62); q.stroke(); q.restore(); }); return p; }),
-  () => page(g => { g.save(); g.translate(500, 500); g.rotate(.018); g.strokeStyle = '#f0e9d83a'; g.setLineDash([10, 12]); g.lineWidth = 3; g.strokeRect(-420, -310, 840, 620); g.setLineDash([]); corners(g, 860, 640, 74); g.restore(); pencil(g, q => write(q, ['Saved you a spot.'], 500, 1010, 116, -.02, 'center', 900)); return { gl: [0, 0, 0, 0], rot: [1, 0] }; }),
-];
+const spots = [                                                                         // one photo to a page: where it sits, how wide it is and how far it leans
+  [500, 610, 900, -1.6], [508, 622, 800, 1.4], [492, 628, 800, -1.2], [506, 622, 780, 1.3], [500, 612, 910, -1.3], [494, 626, 800, 1.2], [500, 616, 900, -1.2], [506, 624, 800, 1.6], [500, 612, 900, -1.4],
+].map((s, i) => () => page(g => print(g, i, ...s)));
 const end = fn => sheet('#163a2c', g => { g.strokeStyle = '#e3b565'; g.globalAlpha = .34; well(g, 1000, 1250, fn ? 500 : 420, fn ? 1010 : 560, 250, 150, 21, 2.4); g.globalAlpha = 1; fn && fn(g); });
 const plate = () => end(g => {                                                          // the bookplate inside the front cover
   g.save(); g.translate(500, 480); g.rotate(-.014); g.shadowColor = '#0009'; g.shadowBlur = 22; g.shadowOffsetY = 7; g.fillStyle = '#efe7d6'; g.fillRect(-330, -230, 660, 460); g.shadowColor = '#0000'; g.strokeStyle = '#1a4131'; g.lineWidth = 3; g.strokeRect(-306, -206, 612, 412); g.lineWidth = 1.4; g.strokeRect(-296, -196, 592, 392);
@@ -123,11 +105,12 @@ const load = async () => { if (asked) return; asked = true;
 new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { o.disconnect(); load(); } }, { rootMargin: '250% 0px' }).observe(road);
 
 /* ---------- timing: everything is a function of how many screens have gone by ---------- */
-const N = pages.length / 2, TC = .034, TP = .0085, OPEN = innerWidth < 820 ? [.1, .82] : [.06, .56];
+const N = Math.ceil(pages.length / 2), TC = .034, TP = .0085, OPEN = innerWidth < 820 ? [.1, .82] : [.06, .56];
 let vw, vh, top, phone, Un, mid, legs = [], holds = [], cam = [];
 const measure = () => { vw = root.clientWidth; vh = innerHeight; phone = vw < 820; const r = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(cv.clientWidth * r); cv.height = Math.round(cv.clientHeight * r);
   Un = phone ? Math.min(vw * .84, vh * .485 / 1.3) : Math.min(vh * .515 / 1.3, (vw * .55 - head.offsetLeft) / 2.09); mid = phone ? .5 : (head.offsetLeft + (vw * .55 - head.offsetLeft) / 2) / vw; road.style.setProperty('--mid', mid); legs = [OPEN]; holds = [0, OPEN[1] + .1]; cam = [[0, .5], [OPEN[1], .5]]; let v = OPEN[1];
-  for (let k = 0; k < N; k++) { if (phone) { if (k) { cam.push([v + .12, -.5], [v + .36, .5]); holds.push(v + .42); v += .36; } v += .14; legs.push([v, v + .44]); cam.push([v, .5], [v + .44, -.5]); v += .44; holds.push(v + .05); } else { v += .12; legs.push([v, v + .34]); v += .34; holds.push(v + .06); } }
+  for (let k = 0; k < N - 1; k++) { if (phone) { if (k) { cam.push([v + .12, -.5], [v + .36, .5]); holds.push(v + .42); v += .36; } v += .14; legs.push([v, v + .44]); cam.push([v, .5], [v + .44, -.5]); v += .44; holds.push(v + .05); } else { v += .12; legs.push([v, v + .34]); v += .34; holds.push(v + .06); } }
+  if (phone) { cam.push([v + .12, -.5], [v + .36, .5]); holds.push(v + .42); v += .36; }                                              // the last photo is on a right-hand page, so the album stays open there
   road.style.height = Math.round((v + .42 + 1) * vh) + 'px'; top = road.getBoundingClientRect().top + scrollY; dirty = true; };
 const pan = v => { if (!phone) return 0; let i = 0; while (i < cam.length - 2 && v > cam[i + 1][0]) i++; return mix(cam[i][1], cam[i + 1][1], ease(seg(v, cam[i][0], cam[i + 1][0]))); };
 const tip = (p, L) => { let x = 0, z = 0; for (let i = 0; i < 28; i++) { const f = Math.PI * ease(clamp(p * (1 + L) - L * (1 - (i + .5) / 28))); x += Math.cos(f) / 28; z += Math.sin(f) / 28; } return [x, z]; };
@@ -169,7 +152,7 @@ const draw = now => { requestAnimationFrame(draw);
   // back cover, spine, leaves, front cover
   shade(true); leaf(0, 0, 1.035, .65, TC / 2, TC, .022, 0); face(0, faces.tail); part('front'); cut(.06, .19, .135);
   gl.uniform1i(U.uMode, 1); gl.uniform4f(U.uLeaf, 0, .022 + .02 * (1 - ps[0]), cz + TC / 2, .65); face(1, faces.foil, 0); part('front');
-  for (let i = 0; i < N; i++) { const p = ps[i + 1], mv = p > .001 && p < .999; shade(!mv); leaf(p, .42, .995 - (i % 2) * .004, .622, mix(TC + (N - i - .5) * TP, TC + (i + .5) * TP, p), TP, .012, -.05);
+  for (let i = 0; i < N; i++) { const p = ps[i + 1] ?? 0, mv = p > .001 && p < .999; shade(!mv); leaf(p, .42, .995 - (i % 2) * .004, .622, mix(TC + (N - i - .5) * TP, TC + (i + .5) * TP, p), TP, .012, -.05);
     if (p < .999) { face(0, pages[i * 2]); part('front'); } if (p > .001) { face(0, pages[i * 2 + 1]); part('back'); } cut(.3, .3, .27); }
   shade(ps[0] > .999); leaf(ps[0], 0, 1.035, .65, cz, TC, .022, 0); if (ps[0] < .999) { face(1, faces.foil, 1); part('front'); } if (ps[0] > .001) { face(0, faces.plate); part('back'); } cut(.06, .19, .135);
 };

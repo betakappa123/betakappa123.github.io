@@ -35,7 +35,7 @@ $$('.chart').forEach(chart);
 let vw, vh, M = {}, stops = [];
 const page = el => { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top + scrollY, w: r.width, h: r.height }; };
 const cards = $$('.card').map(el => ({ el, pic: $('.pic', el), txt: $('.txt', el), last: -1 }));
-const road = { el: $('.road'), row: $('.fair'), figs: $$('.fair figure').map(el => ({ el, img: $('.mark,img,.num', el) })), years: $$('.year').map(el => ({ el, yr: $('.yr', el) })) }, usc = $('.face .usc:not(.fun)'), fun = $('.face .fun'), prints = $$('.lines:not(.usc)').map(el => ({ el }));
+const road = { el: $('.road'), row: $('.fair'), figs: $$('.fair figure').map(el => ({ el, img: $('.mark,img,.num', el) })), years: $$('.year').map(el => ({ el, yr: $('.yr', el) })) }, usc = $('.face .usc'), prints = $$('.lines:not(.usc)').map(el => ({ el }));
 const roles = $$('#roles li');
 const measure = () => {
   vw = root.clientWidth; vh = innerHeight;
@@ -49,7 +49,7 @@ const measure = () => {
   prints.forEach(p => { p.box = page(p.el); p.last = -1; }); M.facts = page($('.facts'));
   road.box = page(road.el); road.run = run; road.figs.forEach(f => { f.x = f.el.offsetLeft + f.el.offsetParent.offsetLeft; f.w = f.el.offsetWidth; f.last = -1; });
   road.pad = parseFloat(getComputedStyle(road.row).paddingLeft);
-  road.years.forEach(g => { g.x = g.el.offsetLeft; g.w = g.el.offsetWidth; g.lw = g.yr.offsetWidth; }); M.after = page($('.after'));
+  road.years.forEach(g => { g.x = g.el.offsetLeft; g.w = g.el.offsetWidth; g.lw = g.yr.offsetWidth; });
   M.max = root.scrollHeight - vh;
   // experience track
   const tr = $('#track'), b = page(tr); M.track = b; const L = b.w, H = b.h;
@@ -71,6 +71,7 @@ const measure = () => {
     S(road.box.y - vh * .05, { dim: .5, bx: .08, by: small ? .93 : .915, D: 1.3, s: small ? .8 : 1.1 }),
     S(road.box.y + road.box.h - vh, { dim: .5, bx: small ? .9 : .93, by: small ? .93 : .915, D: 1.3, s: small ? .8 : 1.1 }),
     S(M.me.y, { dim: .34, bx: small ? .978 : .965, by: .3, D: 1.2, s: small ? .6 : 1 }),
+    S(M.projects.y - vh * .95, { dim: .34, bx: small ? .978 : .965, by: .62, D: 1.2, s: small ? .6 : 1 }),
     S(M.experience.y - vh * .5, { dim: .3, bx: small ? .978 : .965, by: .62, D: 1.2, s: small ? .6 : 1 }),
     S(M.track.y - vh * .5, { dim: .3, track: 1, D: .8 }),
     S(M.track.y + H - vh * .5, { dim: .3, track: 1, D: .8 }),
@@ -215,7 +216,7 @@ const frame = now => {
   if (!calm) {
     prints.forEach(p => { const { y, h } = p.box, v = sy + vh; if (v < y - 80 || sy > y + h + 80) return; const o = ease(seg(v, y + vh * .04, y + vh * .5)); if (o === p.last) return; p.last = o;
       p.el.classList.toggle('cut', o < .997); p.el.style.setProperty('--o', o.toFixed(4)); p.el.style.transform = o < 1 ? `perspective(1200px) rotateX(${((1 - o) * 26).toFixed(2)}deg)` : ''; });
-    [[usc, M.facts.y - vh * .66], [fun, M.after.y - vh * .72]].forEach(([el, at]) => { const o = ease(seg(sy, at, at + vh * .32)); if (o === el.last) return; el.last = o; el.classList.toggle('cut', o < .997); el.style.setProperty('--o', o.toFixed(4)); el.style.visibility = o ? 'visible' : 'hidden'; });
+    [[usc, M.facts.y - vh * .66]].forEach(([el, at]) => { const o = ease(seg(sy, at, at + vh * .32)); if (o === el.last) return; el.last = o; el.classList.toggle('cut', o < .997); el.style.setProperty('--o', o.toFixed(4)); el.style.visibility = o ? 'visible' : 'hidden'; });
   }
 
   /* portrait */
