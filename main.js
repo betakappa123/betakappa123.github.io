@@ -34,7 +34,7 @@ $$('.chart').forEach(chart);
 /* ---------- layout, measured once per resize ---------- */
 let vw, vh, M = {}, stops = [];
 const page = el => { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top + scrollY, w: r.width, h: r.height }; };
-const projects = $$('.project').map(el => ({ el, art: $('.art', el), shots: $$('.shot', el), swap: $('.team', el), chart: $('.chart,.map', el), say: $('.say', el) }));
+const cards = $$('.card').map(el => ({ el, pic: $('.pic', el), txt: $('.txt', el), last: -1 }));
 const road = { el: $('.road'), row: $('.fair'), figs: $$('.fair figure').map(el => ({ el, img: $('.mark,img,.num', el) })), years: $$('.year').map(el => ({ el, yr: $('.yr', el) })) }, usc = $('.face .usc:not(.fun)'), fun = $('.face .fun'), prints = $$('.lines:not(.usc)').map(el => ({ el }));
 const roles = $$('#roles li');
 const measure = () => {
@@ -46,7 +46,6 @@ const measure = () => {
   M.letters = letters.map(e => { const r = page(e); return [r.x + r.w / 2, r.y - off + r.h * .45, r.h]; });
   M.words = words.map(e => { const r = page(e); return [r.x + r.w / 2, r.y - off + r.h / 2]; });
   M.hero = hs; for (const k of ['projects', 'about', 'me', 'experience', 'off', 'book', 'music', 'hello']) M[k] = page($('#' + k));
-  projects.forEach(p => { p.box = page(p.el); });
   prints.forEach(p => { p.box = page(p.el); p.last = -1; }); M.facts = page($('.facts'));
   road.box = page(road.el); road.run = run; road.figs.forEach(f => { f.x = f.el.offsetLeft + f.el.offsetParent.offsetLeft; f.w = f.el.offsetWidth; f.last = -1; });
   road.pad = parseFloat(getComputedStyle(road.row).paddingLeft);
@@ -59,7 +58,7 @@ const measure = () => {
   ys.concat([H]).forEach((y, i) => { const x = i === ys.length ? L * .9 : L * (i % 2 ? .62 : .14), my = (py + y) / 2; d += ` C ${px} ${my} ${x} ${my} ${x} ${y}`; px = x; py = y; });
   $('#t0').setAttribute('d', d); $('#t1').setAttribute('d', d); M.len = $('#t1').getTotalLength(); $('#t1').style.strokeDasharray = M.len; M.ys = ys;
   // camera and ball at key scroll positions
-  const small = vw < 820, h0 = M.hero.y, W0 = projects[0].box.y, W1 = projects[2].box.y + projects[2].box.h, C0 = M.hello.y, C1 = M.hello.y + M.hello.h - vh;
+  const small = vw < 820, h0 = M.hero.y, C0 = M.hello.y, C1 = M.hello.y + M.hello.h - vh;
   const S = (at, o) => ({ at, pitch: 1.18, cy: 13, amp: .95, m: 1, dim: .5, bx: .5, by: .5, D: 1.1, R: 1.5, dawn: 0, o: 1, glow: 1, s: 1, w: 0, lin: 0, ...o });
   const hp = small ? .065 : .122;
   stops = [
@@ -67,21 +66,18 @@ const measure = () => {
     S(h0 + vh * .75, { pitch: .42, cy: 8.2, amp: .14, m: 0, dim: .9, bx: small ? .5 : .58, by: .64, D: 3.4, R: 2.5, s: 1.5, glow: 1.6 }),
     S(h0 + vh * 1.55, { dim: .34, bx: .5, by: .86, D: 1.6 }),
     S(h0 + vh * 2.4, { dim: .34, bx: small ? .85 : .9, by: .8 }),
-    S(M.projects.y, { dim: .62, bx: .8, by: .42, D: 2 }),
-    S(W0 - vh * .2, { dim: .6, bx: .05, by: small ? .977 : .955, D: .9, s: small ? .7 : 1 }),
-    S(W1 - vh, { dim: .6, bx: .95, by: small ? .977 : .955, D: .9, cy: 12, s: small ? .7 : 1 }),
+    S(M.projects.y - vh * .3, { dim: .5, bx: .05, by: small ? .977 : .955, D: .9, s: small ? .7 : 1, lin: 1 }),
+    S(M.projects.y + M.projects.h - vh * .95, { dim: .5, bx: .95, by: small ? .977 : .955, D: .9, cy: 12, s: small ? .7 : 1 }),
     S(road.box.y - vh * .05, { dim: .5, bx: .08, by: small ? .93 : .915, D: 1.3, s: small ? .8 : 1.1 }),
     S(road.box.y + road.box.h - vh, { dim: .5, bx: small ? .9 : .93, by: small ? .93 : .915, D: 1.3, s: small ? .8 : 1.1 }),
     S(M.me.y, { dim: .34, bx: small ? .978 : .965, by: .3, D: 1.2, s: small ? .6 : 1 }),
     S(M.experience.y - vh * .5, { dim: .3, bx: small ? .978 : .965, by: .62, D: 1.2, s: small ? .6 : 1 }),
     S(M.track.y - vh * .5, { dim: .3, track: 1, D: .8 }),
     S(M.track.y + H - vh * .5, { dim: .3, track: 1, D: .8 }),
-    S(M.book.y - vh * .35, { dim: .4, bx: small ? .5 : .67, by: small ? .43 : .38, D: 1.4, R: small ? 1.4 : 2.2, o: 0, s: .3, w: 1 }),
-    S(M.book.y + vh * .8, { dim: .46, bx: small ? .5 : .67, by: small ? .33 : .38, D: 2.3, R: small ? 1.9 : 3.4, o: 0, s: .3, w: 1 }),        // the surface sinks under the album
-    S(M.book.y + M.book.h - vh * 1.02, { dim: .46, bx: small ? .5 : .67, by: small ? .33 : .38, D: 2.3, R: small ? 1.9 : 3.4, o: 0, s: .3, w: 1 }),
-    S(M.music.y - vh * .5, { dim: .42, bx: small ? .5 : .2, by: small ? .8 : .7, D: 1.3, R: small ? 1.5 : 2.2, o: .6, s: .7, w: 1 }),
-    S(M.music.y, { dim: .5, bx: small ? .5 : .06, by: small ? .86 : .71, D: 1.5, R: small ? 1.4 : 2.4, s: small ? .7 : .95, lin: 1 }),                 // the ball is the head of the radio's needle (see head, below)
-    S(M.music.y + M.music.h - vh, { dim: .5, bx: small ? .5 : .94, by: small ? .86 : .71, D: 1.5, R: small ? 1.4 : 2.4, s: small ? .7 : .95 }),
+    S(M.book.y - vh * .35, { dim: .4, bx: small ? .5 : .3, by: small ? .46 : .56, D: 1.4, R: small ? 1.4 : 2.2, o: 0, s: .3, w: 1 }),
+    S(M.book.y + vh * .5, { dim: .44, bx: small ? .5 : .3, by: small ? .47 : .585, D: 2.3, R: small ? 1.9 : 3.2, o: 0, s: .3, w: 1 }),        // the surface sinks under the album
+    S(M.book.y + M.book.h - vh * 1.02, { dim: .44, bx: small ? .5 : .3, by: small ? .47 : .585, D: 2.3, R: small ? 1.9 : 3.2, o: 0, s: .3, w: 1 }),
+    ...small ? [S(C0 - vh * .55, { dim: .44, bx: .5, by: .47, D: 1.4, R: 1.6, o: 0, s: .3 })] : [],                    // on a phone the covers come after the album, so the ball stays away a little longer
     S(C0 - vh * .05, { pitch: .16, cy: 3.4, amp: .2, m: 0, dim: .8, dawn: .55, bx: small ? .08 : .93, by: small ? .47 : .9, D: .5, R: .8, s: .8 }),
     S(C1, { pitch: .1, cy: 3.2, amp: .14, m: 0, dim: .85, dawn: 1, bx: small ? .72 : .74, by: small ? .47 : .64, D: .5, R: .62, s: .7 }),
   ].sort((a, b) => a.at - b.at);
@@ -134,18 +130,6 @@ const drawFace = (p, t) => {
 
 const pegs = road.figs.map(() => $('#pegs').appendChild(document.createElementNS('http://www.w3.org/2000/svg', 'circle'))); pegs.forEach(p => p.setAttribute('r', 5));
 
-/* ---------- a full-screen picture that opens from lines and closes back into them ---------- */
-const unfold = (p, y) => {
-  const top = p.box.y, vis = y > top - vh * 1.05 && y < top + p.box.h + vh * .05; p.full = false;
-  if (!vis) { if (p.seen !== 0) { p.seen = 0; p.art.style.visibility = 'hidden'; } return null; }
-  p.seen = 1; p.art.style.visibility = '';
-  if (calm) { p.art.classList.remove('cut'); p.art.style.setProperty('--k', 0); return null; }
-  const u = (y - top) / vh, end = p.end = p.box.h / vh - 1, on = ease(seg(u, -.55, .28)), off = ease(seg(u, end - .28, end + .22)), o = on * (1 - off), cut = o < .997;
-  p.art.classList.toggle('cut', cut); p.art.style.setProperty('--o', o.toFixed(4)); p.art.style.setProperty('--k', (.95 * (1 - o * o)).toFixed(3));
-  p.art.style.transform = `perspective(1100px) rotateX(${(1 - on) * 38 - off * 24}deg) scale(${1 + .55 * (1 - on) + off * .3},1)`;
-  p.full = !cut && u > 0 && u < end; return u;
-};
-
 /* ---------- frame ---------- */
 const ball = $('#ball'), bar = $('#bar'), intro = $('.intro'), flag = $('#flag'), cloth = $('#cloth');
 let sy = scrollY, last = performance.now(), vel = 0, up = 0, prevY = scrollY, intro0 = calm ? 1 : 0, drop = calm ? 1 : -1, holed = false, T = 0;
@@ -162,20 +146,19 @@ const frame = now => {
 
   /* surface and ball */
   let bx = st.bx * vw, by = st.by * vh, bs = st.s, bo = st.o;
-  const head = window.head, held = () => { if (head) { bx = mix(bx, head[0], head[2]); by = mix(by, head[1], head[2]); } }; held();
   if (st.track > 0) { const q = trackPoint(sy); bx = mix(bx, q[0], st.track); by = mix(by, q[1], st.track); $('#t1').style.strokeDashoffset = M.len - q[2];
     const line = sy + by - M.track.y; roles.forEach((r, i) => r.classList.toggle('on', line > M.ys[i] - 60 || calm)); }
   else $('#t1').style.strokeDashoffset = sy > M.track.y ? 0 : M.len;
-  const cover = projects.some(p => p.full), hole = seg(sy, M.max - vh * .16, M.max - 6);
+  const hole = seg(sy, M.max - vh * .16, M.max - 6);
   if (sf) {
     const s = sf.s; s.t = calm ? 3 : T; s.pitch = st.pitch; s.cy = st.cy; s.amp = st.amp; s.m = st.m; s.dim = st.dim * (.25 + .75 * intro0); s.dawn = st.dawn; s.vel = clamp(vel * .5, -.16, .16);
     s.glow = st.glow * (drop < 0 ? 0 : drop >= 1 ? 1 : .15) * bo * (1 - hole * .6);
     const sunk = drop < 0 ? .15 : drop < 1 ? .15 : 1 - Math.exp(-(T - (frame.land ?? -9)) * 5) * Math.cos((T - (frame.land ?? -9)) * 9);
     const d0 = st.D * sunk * Math.max(bo, st.w), dep = d0 * (1 + hole * 1.2), q = sf.ray(bx / vw, by / vh, -d0); s.ball = [q[0], q[1], dep, st.R]; const c = sf.ray(ptr.x, ptr.y);
-    s.cur = [c[0], c[1], ptr.d * mix(.75, .9, st.m) * (1 - .4 * st.track), mix(1.25, 1.5, st.m)]; s.rip[2] += dt; s.pin = window.pin || [0, 1, 0, 0];
-    if (!cover) { for (const n in base) col[n] = base[n].map((v, i) => mix(v, dawn[n][i], st.dawn)); const h = window.hue; if (h) for (const [n, q, lum] of tint) col[n] = col[n].map((v, i) => mix(v, h[i] * lum, h[3] * q));      // the song in the middle lights the room
-      sf.draw(col); }
-    const r = sf.project(q[0], sf.height(q[0], q[1]) + .08, q[1]); bx = r[0] * vw; by = r[1] * vh; held();
+    s.cur = [c[0], c[1], ptr.d * mix(.75, .9, st.m) * (1 - .4 * st.track), mix(1.25, 1.5, st.m)]; s.rip[2] += dt;
+    for (const n in base) col[n] = base[n].map((v, i) => mix(v, dawn[n][i], st.dawn)); const h = window.hue; if (h) for (const [n, q, lum] of tint) col[n] = col[n].map((v, i) => mix(v, h[i] * lum, h[3] * q));      // the song that is on lights the room
+    sf.draw(col);
+    const r = sf.project(q[0], sf.height(q[0], q[1]) + .08, q[1]); bx = r[0] * vw; by = r[1] * vh;
   }
   const fall = drop < 0 ? -60 : drop < 1 ? mix(-60, by, drop * drop) : by;
   const gone = hole > 0 ? 1 - ease(hole) : 1;
@@ -203,19 +186,12 @@ const frame = now => {
       e.style.transform = `translate3d(${(bx - h[0]) * q}px,${(by - h[1]) * q}px,0) scale(${1 - q * .96})`; e.style.opacity = clamp((1 - q) * 1.6); });
   }
 
-  /* projects: the picture opens from lines, then the screenshot and any photos stand up one after another */
-  projects.forEach((p, n) => {
-    const u = unfold(p, sy); if (u === null) return;
-    const { end } = p, small = vw < 820, N = p.shots.length, step = (end - .46) / N;
-    p.shots.forEach((el, j) => {
-      const a = .12 + j * step, z = j < N - 1 ? a + step - .16 : end - .34, s = out(seg(u, a, a + .6)), x = ease(seg(u, z, z + .34)), o = clamp(s * 2.2) * (1 - x);
-      el.style.transform = `translateY(${small ? 0 : -50}%) translateY(${(1 - s) * 34 - x * 16}vh) perspective(1400px) rotateX(${(1 - s) * 74 + x * -38}deg) rotateY(${small ? 0 : (n === 1 ? 1 : -1) * mix(9, 2, seg(u, a + .2, z))}deg)`;
-      el.style.opacity = o; el.style.visibility = o < .01 ? 'hidden' : '';
-      if (el === p.chart) el.style.setProperty('--p', seg(u, a + .22, a + .85).toFixed(3));
-      if (el === p.swap) { const q = ease(seg(u, a + .72, a + .92)), i = $('.swap', el); i.classList.toggle('cut', q < .997); i.style.setProperty('--o', q.toFixed(4)); el.style.setProperty('--q', q.toFixed(3)); }
-    });
-    const w = out(seg(u, .3, .8)), z = ease(seg(u, end - .3, end - .02)); p.say.style.transform = `translateY(${(1 - w) * 90 - z * 70}px)`; p.say.style.opacity = w * (1 - z); p.say.style.pointerEvents = w > .5 && z < .5 ? '' : 'none';
-  });
+  /* projects: the three pictures stand up out of the lines, one after another */
+  if (!calm && sy > M.projects.y - vh * 1.1 && sy < M.projects.y + M.projects.h) {
+    const v = (sy - M.projects.y) / vh;
+    cards.forEach((p, i) => { const o = ease(seg(v, -.66 + i * .11, -.26 + i * .11)); if (o === p.last) return; p.last = o;
+      p.pic.classList.toggle('cut', o < .997); p.pic.style.setProperty('--o', o.toFixed(4)); p.el.style.transform = o < 1 ? `translateY(${((1 - o) * 12).toFixed(2)}vh) rotateX(${((1 - o) * 48).toFixed(2)}deg)` : ''; p.txt.style.opacity = seg(o, .55, 1).toFixed(3); });
+  }
 
   /* golf timeline: scrolling down moves the strip sideways, the year stays put until the next one, and the line sags under the ball */
   if (!calm && sy > road.box.y - vh * 1.1 && sy < road.box.y + road.box.h) {

@@ -34,7 +34,7 @@ void main(){
 const FS = `#version 300 es
 precision highp float;
 in vec3 vP; in float vD; out vec4 o;
-uniform vec4 uBall; uniform vec3 uGround,uNear,uLine,uHaze,uSun; uniform float uM,uDim,uFreq,uDawn,uGlow,uPx; uniform vec2 uRes; uniform vec4 uPin;
+uniform vec4 uBall; uniform vec3 uGround,uNear,uLine,uHaze,uSun; uniform float uM,uDim,uFreq,uDawn,uGlow,uPx; uniform vec2 uRes;
 float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 void main(){
   float phi=mix(vP.z*uFreq, vP.y*4.6, uM);
@@ -54,12 +54,8 @@ void main(){
   vec3 gold=vec3(1.,.72,.32);
   g+=gold*gl*.17;
   vec3 ln=mix(uLine,gold*1.05,clamp(gl*.85,0.,.85));
-  // the pincer: ground already covered by the red team, by the blue team, and by both
-  float near=uPin.z*(1.-smoothstep(.3,.75,fog)), pr=near*(1.-smoothstep(uPin.x-.08,uPin.x+.004,sc.x+.5)), pb=near*smoothstep(uPin.y-.004,uPin.y+.08,sc.x+.5);
-  vec3 team=vec3(1.,.37,.28)*pr*(1.-pb)+vec3(.32,.67,1.)*pb*(1.-pr)+vec3(1.,.76,.4)*pr*pb; float on=max(pr,pb);
-  ln=mix(ln,team,on*.9); vec3 sides=(vec3(1.,.33,.22)*exp(-pow((sc.x+.5)*2.6,2.))+vec3(.2,.52,1.)*exp(-pow((.5-sc.x)*2.6,2.)))*uPin.z;
   vec3 c=mix(g,ln,line*uDim*(1.-fog*.55));
-  c=mix(c,uHaze+sides*.2,fog*mix(.72,1.,uPin.z));
+  c=mix(c,uHaze,fog*.72);
   c+=uSun*uDawn*pow(fog,3.)*.35;
   c+=(hash(gl_FragCoord.xy)-.5)*.016;
   o=vec4(c,1.);
@@ -68,7 +64,7 @@ const SVS = `#version 300 es
 in vec2 a; out vec2 v; void main(){v=a*2.-1.;gl_Position=vec4(v,1.,1.);}`;
 const SFS = `#version 300 es
 precision highp float; in vec2 v; out vec4 o;
-uniform float uHor,uDawn,uT; uniform vec2 uAR; uniform vec3 uHaze,uTop,uSun; uniform vec4 uPin;
+uniform float uHor,uDawn,uT; uniform vec2 uAR; uniform vec3 uHaze,uTop,uSun;
 float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 void main(){
   float y=(v.y-uHor); float k=clamp(y/1.1,0.,1.);
@@ -77,7 +73,6 @@ void main(){
   float sd=length((q-vec2(.42*uAR.x,uHor-.06))*vec2(.62,1.5));
   c+=uSun*uDawn*(exp(-sd*sd*2.2)*.85+exp(-sd*sd*14.)*.5);
   c+=uSun*uDawn*exp(-max(y,0.)*3.4)*.28;
-  float fx=v.x*.5+.5; c+=(vec3(1.,.33,.22)*exp(-pow(fx*2.6,2.))+vec3(.2,.52,1.)*exp(-pow((1.-fx)*2.6,2.)))*uPin.z*exp(-max(y,0.)*2.6)*.2;     // red dusk on one side, blue on the other
   vec2 g=q*46., id=floor(g); float h=hash(id);
   if(h>.985){vec2 p=fract(g)-.5-(vec2(hash(id+3.),hash(id+7.))-.5)*.7; float s=smoothstep(.075,.0,length(p));
     c+=vec3(.75,.85,.8)*s*(.35+.65*hash(id+1.))*(.75+.25*sin(uT*1.3+h*900.))*smoothstep(.04,.5,y)*(1.-uDawn*.85);}
@@ -114,7 +109,7 @@ class Surface {
     const mk = (d, i) => { const va = gl.createVertexArray(); gl.bindVertexArray(va); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); if (i) { gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, i, gl.STATIC_DRAW); } return va; };
     this.mesh = mk(v, ix); this.quad = mk(new Float32Array([0,0,1,0,0,1,1,1]));
     this.t2 = Math.tan(.3927);
-    this.s = { cy: 3.4, cz: 8, pitch: .12, amp: .22, m: 0, dim: .7, freq: 2.1, dawn: 0, glow: 1, vel: 0, ball: [0,0,1.5,2], cur: [0,0,0,1.6], rip: [0,0,9,0], pin: [0,1,0,0], t: 0 };
+    this.s = { cy: 3.4, cz: 8, pitch: .12, amp: .22, m: 0, dim: .7, freq: 2.1, dawn: 0, glow: 1, vel: 0, ball: [0,0,1.5,2], cur: [0,0,0,1.6], rip: [0,0,9,0], t: 0 };
     this.resize();
   }
   resize() {
@@ -146,7 +141,7 @@ class Surface {
       const f = (n, v) => u[n] && gl.uniform1f(u[n], v), v3 = (n, v) => u[n] && gl.uniform3fv(u[n], v), v4 = (n, v) => u[n] && gl.uniform4fv(u[n], v);
       f('uHor', hor); f('uT', S.t); f('uAmp', S.amp); f('uVel', S.vel); f('uM', S.m); f('uDim', S.dim); f('uFreq', S.freq); f('uDawn', S.dawn); f('uGlow', S.glow); f('uPx', .5*this.dpr);
       if (u.uAR) gl.uniform2f(u.uAR, this.asp, this.t2); if (u.uRes) gl.uniform2f(u.uRes, this.cv.width, this.cv.height);
-      v4('uCam', [S.cy, S.cz, S.pitch, 0]); v4('uBall', S.ball); v4('uCur', S.cur); v4('uRip', S.rip); v4('uPin', S.pin);
+      v4('uCam', [S.cy, S.cz, S.pitch, 0]); v4('uBall', S.ball); v4('uCur', S.cur); v4('uRip', S.rip);
       for (const k in col) v3(k, col[k]); };
     gl.disable(gl.DEPTH_TEST);
     if (hor < 1.02) { set(this.sky); gl.bindVertexArray(this.quad); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }

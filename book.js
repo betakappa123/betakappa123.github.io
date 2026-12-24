@@ -123,11 +123,11 @@ const load = async () => { if (asked) return; asked = true;
 new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { o.disconnect(); load(); } }, { rootMargin: '250% 0px' }).observe(road);
 
 /* ---------- timing: everything is a function of how many screens have gone by ---------- */
-const N = pages.length / 2, TC = .034, TP = .0085, OPEN = [.1, .82];
+const N = pages.length / 2, TC = .034, TP = .0085, OPEN = innerWidth < 820 ? [.1, .82] : [.06, .56];
 let vw, vh, top, phone, Un, mid, legs = [], holds = [], cam = [];
 const measure = () => { vw = root.clientWidth; vh = innerHeight; phone = vw < 820; const r = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(cv.clientWidth * r); cv.height = Math.round(cv.clientHeight * r);
-  Un = phone ? Math.min(vw * .84, vh * .485 / 1.3) : Math.min(vh * .585 / 1.3, vw * .575 / 2.07); mid = phone ? .5 : 1 - parseFloat(getComputedStyle($('#offhead')).left) / vw - 1.045 * Un / vw; legs = [OPEN]; holds = [0, OPEN[1] + .1]; cam = [[0, .5], [OPEN[1], .5]]; let v = OPEN[1];
-  for (let k = 0; k < N; k++) { if (phone) { if (k) { cam.push([v + .12, -.5], [v + .36, .5]); holds.push(v + .42); v += .36; } v += .14; legs.push([v, v + .44]); cam.push([v, .5], [v + .44, -.5]); v += .44; holds.push(v + .05); } else { v += .22; legs.push([v, v + .5]); v += .5; holds.push(v + .1); } }
+  Un = phone ? Math.min(vw * .84, vh * .485 / 1.3) : Math.min(vh * .515 / 1.3, (vw * .55 - head.offsetLeft) / 2.09); mid = phone ? .5 : (head.offsetLeft + (vw * .55 - head.offsetLeft) / 2) / vw; road.style.setProperty('--mid', mid); legs = [OPEN]; holds = [0, OPEN[1] + .1]; cam = [[0, .5], [OPEN[1], .5]]; let v = OPEN[1];
+  for (let k = 0; k < N; k++) { if (phone) { if (k) { cam.push([v + .12, -.5], [v + .36, .5]); holds.push(v + .42); v += .36; } v += .14; legs.push([v, v + .44]); cam.push([v, .5], [v + .44, -.5]); v += .44; holds.push(v + .05); } else { v += .12; legs.push([v, v + .34]); v += .34; holds.push(v + .06); } }
   road.style.height = Math.round((v + .42 + 1) * vh) + 'px'; top = road.getBoundingClientRect().top + scrollY; dirty = true; };
 const pan = v => { if (!phone) return 0; let i = 0; while (i < cam.length - 2 && v > cam[i + 1][0]) i++; return mix(cam[i][1], cam[i + 1][1], ease(seg(v, cam[i][0], cam[i + 1][0]))); };
 const tip = (p, L) => { let x = 0, z = 0; for (let i = 0; i < 28; i++) { const f = Math.PI * ease(clamp(p * (1 + L) - L * (1 - (i + .5) / 28))); x += Math.cos(f) / 28; z += Math.sin(f) / 28; } return [x, z]; };
@@ -149,11 +149,11 @@ const draw = now => { requestAnimationFrame(draw);
   const raw = legs.map(([a, b]) => seg(v, a, b)), ps = raw.map(p => { const e = ease(p) * .35 + p * .65; return mix(e, e < .5 ? 0 : 1, rest); });
   // a mouse over a page lifts its edge
   if (lift > .01) { const i = ps.findIndex(p => p < .002); if (i > 0) ps[i] = Math.max(ps[i], lift * .045); } else if (lift < -.01) { let i = ps.length - 1; while (i > 0 && ps[i] < .998) i--; if (i > 0) ps[i] = Math.min(ps[i], 1 + lift * .045); }
-  const o = ease(seg(v, .02, .78)), a = phone ? 0 : 1 - o;
+  const o = ease(seg(v, OPEN[0] - .08, OPEN[1] - .04)), a = phone ? 0 : 1 - o;
   // on a phone the heading makes room for the open album
   const h = phone ? ease(seg(v, .02, .46)) : 0; head.style.opacity = 1 - h; head.style.transform = h ? `translateY(${(-h * 10).toFixed(2)}vh)` : ''; head.style.visibility = h > .99 ? 'hidden' : '';
   const k = [v, rest, ...ps, mx, my, lift, vw, vh].map(x => x.toFixed(4)).join(); if (k === key && !dirty) return; key = k; dirty = false; drawn = true;
-  const cx = mix(phone ? .5 : mid + .015, mid, o) * vw, cy = mix(phone ? .425 : .375, phone ? .325 : .38, o) * vh, sc = mix(phone ? .7 : .97, 1, o), Us = Un * sc, tl = TILT + my * .07 + a * .1, dist = F * vh / 2 / Us, r = mix(phone ? -.13 : -.19, 0, o) + mx * .035 + Math.sin(v * 1.7) * .008 * o;
+  const cx = mix(phone ? .5 : mid + .015, mid, o) * vw, cy = mix(phone ? .46 : .595, phone ? .47 : .605, o) * vh, sc = mix(phone ? .7 : .97, 1, o), Us = Un * sc, tl = TILT + my * .07 + a * .1, dist = F * vh / 2 / Us, r = mix(phone ? -.13 : -.19, 0, o) + mx * .035 + Math.sin(v * 1.7) * .008 * o;
   const pn = pan(v), fx = phone ? mix(pn, pn < 0 ? -.5 : .5, rest) : mix(.5, 0, ease(ps[0])), c = Math.cos(r), s = Math.sin(r), X = (cx - vw / 2) / Us - fx * c, Yy = -(cy - vh / 2) / Us / Math.cos(tl) - fx * s;
   const ez = [-X, -Math.sin(tl) * dist - Yy], eye = [ez[0] * c + ez[1] * s, -ez[0] * s + ez[1] * c, Math.cos(tl) * dist];
   gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
