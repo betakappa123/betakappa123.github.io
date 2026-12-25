@@ -103,16 +103,19 @@ main{position:relative;z-index:1}
 dt{font-weight:600}dd{color:var(--soft)}
 
 /* experience */
-.exp{padding:16vh var(--pad) 10vh}.exp .huge{padding-bottom:12vh}
+.exp{padding:16vh var(--pad) 10vh}.exp .huge{padding-bottom:9vh}
 .path{position:relative;padding-left:clamp(58px,12vw,190px)}
 #track{position:absolute;left:0;top:-5vh;width:clamp(58px,12vw,190px);height:calc(100% + 8vh);overflow:visible}
 #track path{fill:none;stroke-width:1.5;stroke:var(--line);opacity:.45}#track #t1{stroke:var(--gold);opacity:1;stroke-width:2}
-#roles li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,2.2fr) minmax(0,5fr);gap:8px clamp(18px,3vw,52px);padding:clamp(34px,7vh,72px) 0;border-top:1px solid var(--hair);opacity:.6;transition:opacity .6s}
-#roles li.on{opacity:1}#roles li:last-child{border-bottom:1px solid var(--hair)}
-#roles h3{font-size:clamp(22px,2.1vw,32px);line-height:1.12;font-weight:420;font-stretch:112%;letter-spacing:-.02em;margin-bottom:6px;text-wrap:balance}
-.org{color:var(--soft)}.when{font-variant-numeric:tabular-nums;padding-top:.35em}.what{padding-top:.35em;max-width:34em}
+#roles{--d:clamp(178px,15vw,226px)}#roles li{border-top:1px solid var(--hair)}#roles li:last-child{border-bottom:1px solid var(--hair)}
+#roles summary{scroll-margin:100px;list-style:none;cursor:pointer;position:relative;display:flex;align-items:baseline;padding:26px 48px 26px 0}#roles summary>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px}#roles summary::-webkit-details-marker{display:none}
+#roles summary::before,#roles summary::after{content:"";position:absolute;right:8px;top:50%;width:15px;height:1.5px;margin-top:-1px;background:var(--soft);transition:transform .38s cubic-bezier(.3,.7,.2,1),background .3s}#roles summary::after{transform:rotate(90deg)}#roles details[open]:not(.shut)>summary::after{transform:none}
+#roles details[open]:not(.shut)>summary::before,#roles details[open]:not(.shut)>summary::after{background:var(--gold)}
+#roles h3{font-size:clamp(20px,1.75vw,27px);line-height:1.16;font-weight:420;font-stretch:112%;letter-spacing:-.02em;transition:color .3s}@media(hover:hover){#roles summary:hover h3{color:var(--gold)}#roles summary:hover::before,#roles summary:hover::after{background:var(--gold)}}
+.org{color:var(--soft)}.when{flex:none;width:var(--d);color:var(--soft);white-space:nowrap;transition:color .5s}#roles li.on .when{color:var(--gold)}
+.more{overflow:hidden}.more>div{padding:0 48px 32px var(--d)}.what{max-width:38em;margin-top:-8px;text-wrap:pretty}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px;max-width:800px}.pics img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:8px}
 .todo{color:var(--gold);font-style:normal}
-.pics{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:26px}.pics.one{grid-column:2/-1;grid-template-columns:minmax(0,1fr)}.pics.one img{border-radius:8px}
 
 /* in my free time: the photobook on the left, the wall of covers on the right */
 .off{padding:0 0 8vh}.duo{display:grid}.duo>*{grid-area:1/1;min-width:0}
@@ -184,9 +187,9 @@ dialog[open]{animation:open .7s cubic-bezier(.2,.75,.2,1)}@keyframes open{from{c
   .work{height:auto}.work .stage{height:100svh;min-height:560px;position:relative}.work .huge{top:76px;font-size:44px}.cards{flex-direction:column;top:142px;bottom:34px;gap:10px;perspective:none}.pic{background:linear-gradient(0deg,#07110ef0 2%,#07110ea6 52%,#07110e30),var(--img) var(--pos)/cover}.txt{gap:5px;bottom:14px}.txt h3{font-size:24px}.txt>span{font-size:15px;line-height:1.38}.txt em{padding:8px 0 3px;font-size:14px}
   .fair{gap:56px}.year{gap:30px}.start{width:82vw}.start .big{margin-top:3vh}.fair figure{width:min(calc(var(--h)*var(--ar)*.86),80vw)}.fair figcaption{font-size:15px;padding-top:10px}
   .snaps{grid-template-columns:minmax(0,1fr)}.cbody .chart{font-size:12.5px;--c1:13.4em;--c3:3.2em;padding:16px 14px}
-  .pics{grid-template-columns:minmax(0,1fr);margin-top:14px}.pics.one{grid-column:1}.fair .duo{--h:23.5vh}.duo .mark{flex-direction:column;gap:10px}.fair .tall{--h:40vh}.tall .mark{flex-direction:row}.globe{font-size:44px}
+  .fair .duo{--h:23.5vh}.duo .mark{flex-direction:column;gap:10px}.fair .tall{--h:40vh}.tall .mark{flex-direction:row}.globe{font-size:44px}
   .about{grid-template-columns:minmax(0,1fr);margin-top:8vh}.pin{height:150vh}.words{padding:6vh 0 14vh}.words>.big{margin-bottom:1.2em}.facts{margin-top:8vh}
-  #roles li{grid-template-columns:minmax(0,1fr)}
+  #roles{--d:0px}#roles summary{display:block;padding:20px 30px 20px 0}#roles summary>div{display:block}#roles summary::before,#roles summary::after{right:2px}.when{display:block;width:auto;margin-bottom:5px}.org{display:block;margin-top:5px;line-height:1.4}.more>div{padding:0 0 26px}.what{margin-top:-4px}
   #offhead{width:auto;right:var(--pad);top:clamp(76px,10.5vh,104px);will-change:transform,opacity}#offhead .big{margin-top:8px}
   .book button{top:8%;height:80%}#prev{left:0;width:50%}#next{left:50%;width:50%}.duo{display:block}
   .wall{position:static;width:auto;height:auto;margin:0;padding:4vh var(--pad) 10vh;--g:8px;--t:calc((100vw - 2*var(--pad) - 4*var(--g))/5)}.wall h3{font-size:32px}.cover span{inset:auto 5px 5px;font-size:11px}#now{width:auto}
@@ -197,6 +200,7 @@ dialog[open]{animation:open .7s cubic-bezier(.2,.75,.2,1)}@keyframes open{from{c
 .still .hero,.still .work,.still .hello{height:auto}.still .stage{position:relative}
 .still #line{position:relative;padding:20vh 0}.still .hero .stage{height:auto;min-height:100vh}.still #name{position:relative;left:0;right:0;margin:0 var(--pad)}.still .hero .intro{position:relative;bottom:auto;margin-top:34vh}
 .still .road{height:auto!important}.still .road .stage{height:auto}.still #axis{display:none}.still .fair{position:static;width:auto;flex-wrap:wrap;gap:8vh 0;padding:12vh var(--pad)}.still .start,.still .year{width:100%}.still .year{height:auto;flex-wrap:wrap;padding:0}.still .yr{position:static;width:100%}.still .fair figcaption{position:static;width:auto;max-width:300px}.still.past #ball{visibility:hidden}.still .words{padding-bottom:20vh}
+@media(max-width:560px){.pics{grid-template-columns:minmax(0,1fr);margin-top:16px}}
 @media(max-width:480px){#bar nav a span:first-child{display:none}#bar nav a span:last-child{display:inline-block}#bar nav a span::first-letter{text-transform:uppercase}}
 /* very short windows, such as a phone on its side */
 @media(min-width:821px) and (max-height:520px){

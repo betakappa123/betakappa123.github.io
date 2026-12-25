@@ -37,6 +37,12 @@ const page = el => { const r = el.getBoundingClientRect(); return { x: r.left, y
 const cards = $$('.card').map(el => ({ el, pic: $('.pic', el), txt: $('.txt', el), last: -1 }));
 const road = { el: $('.road'), row: $('.fair'), figs: $$('.fair figure').map(el => ({ el, img: $('.mark,img,.num', el) })), years: $$('.year').map(el => ({ el, yr: $('.yr', el) })) }, prints = $$('.lines').map(el => ({ el }));
 const roles = $$('#roles li');
+const track = () => {                                                                   // the gold line, bent to pass beside every job
+  const b = page($('#track')); M.track = b; const L = b.w, H = b.h, ys = roles.map(r => { const q = page($('summary', r)); return q.y - b.y + q.h / 2; });
+  let d = `M ${L * .82} 0`, px = L * .82, py = 0;
+  ys.concat([H]).forEach((y, i) => { const x = i === ys.length ? L * .9 : L * (i % 2 ? .62 : .14), my = (py + y) / 2; d += ` C ${px} ${my} ${x} ${my} ${x} ${y}`; px = x; py = y; });
+  $('#t0').setAttribute('d', d); $('#t1').setAttribute('d', d); M.len = $('#t1').getTotalLength(); $('#t1').style.strokeDasharray = M.len; M.ys = ys;
+};
 const measure = () => {
   vw = root.clientWidth; vh = innerHeight;
   if (sf) sf.resize();
@@ -51,12 +57,7 @@ const measure = () => {
   road.pad = parseFloat(getComputedStyle(road.row).paddingLeft);
   road.years.forEach(g => { g.x = g.el.offsetLeft; g.w = g.el.offsetWidth; g.lw = g.yr.offsetWidth; });
   M.max = root.scrollHeight - vh;
-  // experience track
-  const tr = $('#track'), b = page(tr); M.track = b; const L = b.w, H = b.h;
-  const ys = roles.map(r => { const q = page(r); return q.y - b.y + Math.min(q.h * .5, 90); });
-  let d = `M ${L * .82} 0`, px = L * .82, py = 0;
-  ys.concat([H]).forEach((y, i) => { const x = i === ys.length ? L * .9 : L * (i % 2 ? .62 : .14), my = (py + y) / 2; d += ` C ${px} ${my} ${x} ${my} ${x} ${y}`; px = x; py = y; });
-  $('#t0').setAttribute('d', d); $('#t1').setAttribute('d', d); M.len = $('#t1').getTotalLength(); $('#t1').style.strokeDasharray = M.len; M.ys = ys;
+  track();
   // camera and ball at key scroll positions
   const small = vw < 820, h0 = M.hero.y, C0 = M.hello.y, C1 = M.hello.y + M.hello.h - vh;
   const S = (at, o) => ({ at, pitch: 1.18, cy: 13, amp: .95, m: 1, dim: .5, bx: .5, by: .5, D: 1.1, R: 1.5, dawn: 0, o: 1, glow: 1, s: 1, w: 0, lin: 0, ...o });
@@ -70,7 +71,7 @@ const measure = () => {
     S(M.projects.y + M.projects.h - vh * .95, { dim: .5, bx: .95, by: small ? .977 : .955, D: .9, cy: 12, s: small ? .7 : 1 }),
     S(M.experience.y - vh * .5, { dim: .3, bx: small ? .978 : .965, by: .62, D: 1.2, s: small ? .6 : 1 }),
     S(M.track.y - vh * .5, { dim: .3, track: 1, D: .8 }),
-    S(M.track.y + H - vh * .5, { dim: .3, track: 1, D: .8 }),
+    S(M.track.y + M.track.h - vh * .5, { dim: .3, track: 1, D: .8 }),
     S(M.about.y, { dim: .34, bx: small ? .022 : .02, by: .3, D: 1.2, s: small ? .6 : 1 }),                              // down the left margin, beside the portrait
     S(road.box.y - vh * .95, { dim: .34, bx: small ? .022 : .02, by: .62, D: 1.2, s: small ? .6 : 1 }),
     S(road.box.y - vh * .22, { dim: .46, bx: small ? .022 : .02, by: small ? .92 : .9, D: 1.3, s: small ? .6 : 1 }),            // past the heading first, then onto the line
@@ -241,6 +242,16 @@ const boot = () => { measure(); sy = scrollY; requestAnimationFrame(frame);
   if (seen || scrollY > vh * .3 || /^#[a-z]/.test(location.hash)) { loader.hidden = true; reveal(true); return; }
   root.classList.add('loading'); vid.readyState >= 3 ? swing() : (vid.addEventListener('canplay', swing, { once: true }), setTimeout(() => started || reveal(true), 5000)); };
 (document.fonts?.ready || Promise.resolve()).then(boot);
+/* jobs slide open and shut, and the gold line stretches with them */
+roles.forEach(li => {
+  const d = $('details', li), more = $('.more', d); let run; d.addEventListener('toggle', track);
+  $('summary', d).addEventListener('click', e => {
+    if (calm) return; e.preventDefault(); const open = !d.open || d.classList.contains('shut'), from = d.open ? more.offsetHeight : 0; run?.cancel(); d.open = true; d.classList.toggle('shut', !open);
+    const a = run = more.animate({ height: [from + 'px', (open ? more.scrollHeight : 0) + 'px'], opacity: open ? [from ? 1 : 0, 1] : [1, 0] }, { duration: 420, easing: 'cubic-bezier(.3,.7,.2,1)' });
+    a.onfinish = () => { if (!open) { d.open = false; d.classList.remove('shut'); } run = null; track(); };
+    const step = () => { track(); if (run === a) requestAnimationFrame(step); }; step();
+  });
+});
 let rt; const again = () => { clearTimeout(rt); rt = setTimeout(measure, 120); }; addEventListener('resize', again); addEventListener('load', again); const ro = new ResizeObserver(again); ro.observe($('main'));
 
 /* ---------- case studies ---------- */
