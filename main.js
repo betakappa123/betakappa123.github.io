@@ -250,7 +250,7 @@ const show = id => { const t = document.getElementById(id); if (!t || t.tagName 
   const x = document.createElement('button'); x.className = 'btn close'; x.type = 'button'; x.textContent = 'Close'; x.onclick = () => dlg.close();
   const b = document.createElement('div'); b.className = 'cbody'; b.append(t.content.cloneNode(true)); $('h2', b).id = 'case-t';
   const a = document.createElement('a'); a.className = 'next'; a.href = '#' + n.id; a.innerHTML = `<span></span><small>Next project</small>`; a.firstChild.textContent = $('h2', n.content).textContent; b.append(a);
-  $$('.chart', b).forEach(chart); inn.append(head, x, b); if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; root.classList.add('loading'); return true; };
+  $$('.chart', b).forEach(chart); inn.append(head, x, b); if (!dlg.open) dlg.showModal(); window.paper?.(b, dlg); dlg.scrollTop = 0; root.classList.add('loading'); return true; };
 const names = $$('template').map(t => t.id);
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const id = a.getAttribute('href').slice(1); if (names.includes(id)) { e.preventDefault(); show(id); try { history.replaceState(null, '', '#' + id); } catch (er) {} } });
 dlg.addEventListener('close', () => { root.classList.remove('loading'); try { history.replaceState(null, '', '#projects'); } catch (e) {} });

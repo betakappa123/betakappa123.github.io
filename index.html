@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <link rel="preload" href="font/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=21">
+<link rel="stylesheet" href="style.css?v=22">
 </head>
 <body>
 <canvas id="surface" aria-hidden="true"></canvas>
@@ -167,6 +167,51 @@
     <div><h3>My part</h3><p>I worked on every part of it with my team for the USC MSBA Sports Analytics Case Competition.</p></div>
   </div>
   <p class="btns"><a class="btn solid" href="https://yongguan0702.github.io/bench-explorer/">Open the dashboard</a><a class="btn" href="https://github.com/wsamuels-usc/12-26-MSBA-Sports-Case-Comp">See the code</a></p>
+  <article class="paper" aria-labelledby="paper-t">
+    <header class="phead"><h3 id="paper-t">Looking for the clutch bench player</h3><p class="by">Benjamin Cai, Will Samuels, Andy Chen, Alex Hsu and Eric Armstrong<br>USC MSBA Sports Analytics Case Competition, December 2026</p></header>
+    <div class="ptext">
+      <section class="abs"><h4>Abstract</h4>
+        <p>Every fan has a favorite bench player who shows up when it matters. We went looking for one in the data. Using 2.84 million possessions from 12 NBA seasons, we measured what each bench player adds over the next player available, and counted each possession by how much it could change the game. A bench player’s overall value turned out to be steady from one season to the next. Being extra good in the clutch, at home or on tired legs did not. None of those edges repeated. We put the measure into a dashboard that a coach or general manager can use.</p></section>
+      <section><h4>Why bench players are hard to judge</h4>
+        <p>Points per game is a rough way to judge a starter and a worse way to judge a bench player, for two reasons. The first is company. Bench players mostly face other bench players, so a good stretch may say as much about the opponents. The second is timing. Bench players play 91% of all garbage-time minutes, when the game is already decided and nobody is guarding anybody very hard.</p>
+        <p>The competition asked for a tool that shows coaches and general managers what a bench player is really worth. We split that into three questions.</p>
+        <ul><li>How many points does this player add, compared with the person who would replace them?</li><li>Does that change with the situation?</li><li>Does the coach already know?</li></ul></section>
+      <section><h4>The data</h4>
+        <p>We used only the play-by-play the organizers gave us: 14,439 regular-season games from 2014-15 to 2025-26. No outside ratings, salaries or tracking data. We rebuilt every possession and checked that our points matched the final score, which they did in every game. Getting there involved 402 rows with a comma in the wrong place, which is a normal amount of glamour for this kind of work.</p>
+        <p>A bench player here is someone who came off the bench in at least half of their games, played in 40 or more, and averaged at least 15 minutes. That gives 1,483 player seasons.</p></section>
+      <section><h4>How the measure works</h4>
+        <p>We called it Leverage-Weighted Bench Value, or LBV. It has three parts.</p>
+        <p><b>Adjust for the other nine.</b> A regression shares out the result of each possession among all ten players on the floor, so nobody gets credit for standing next to a star. One season is too noisy for someone who plays a few short stints a night, so each rating uses three seasons, with the latest counting most.</p>
+        <p><b>Weigh the moment.</b> We built a model of each team’s chance to win from the score, the clock, home court and who has the ball. A possession counts for as much as it could move that chance (Figure 1). We tested the model on 2,654 games it had never seen. In every band, from near-certain loss to near-certain win, its predictions were within one percentage point of what happened.</p>
+        <p><b>Compare with the next player up.</b> The yardstick is not an average player, because that is not who a coach would send in instead. It is the players outside each team’s top nine in minutes.</p>
+        <p class="eq">LBV = <span class="nw">points above replacement per 100 possessions</span> <i>×</i> <span class="nw">possessions, weighted by stakes</span> <i>÷</i> 100</p>
+        <figure class="fig" data-fig="nba-stakes"><figcaption><b>Figure 1.</b> How much one possession counts, compared with an average one</figcaption></figure></section>
+      <section><h4>The best bench seasons</h4>
+        <p>Four of the five most valuable bench seasons since 2014 belong to Patty Mills (Figure 2). Our team was called the Lou Will Believers, so we are pleased to report that Lou Williams made the top ten. He is tenth.</p>
+        <figure class="fig" data-fig="nba-top"><figcaption><b>Figure 2.</b> The ten most valuable bench seasons, in points added over a replacement player</figcaption></figure>
+        <p>The ranges are wide on purpose. Of all 1,483 bench seasons, 13% were clearly better than a replacement player and 9% were clearly worse. For the rest, the honest answer is that we can’t tell.</p></section>
+      <section><h4>There is no clutch bench player</h4>
+        <p>This is the main result. If being clutch is a skill, a player who has it this season should still have it next season. So we took out each player’s overall value and checked whether what was left over repeated (Figure 3).</p>
+        <p>It did not. Overall value repeats strongly from one season to the next. The extra that a player showed at home, away, on the second night of a back-to-back, when trailing, when leading or in the clutch repeats at about zero. Splitting single seasons into odd and even games gave the same answer.</p>
+        <figure class="fig" data-fig="nba-repeat"><figcaption><b>Figure 3.</b> How well each thing repeats the next season, where 1 is perfectly and 0 is not at all</figcaption></figure>
+        <p>Part of the reason is plain arithmetic. A typical bench player sees about 40 clutch possessions at each end in a whole season. That is enough for a highlight reel and not enough for a conclusion. So the dashboard shows how much value a player delivered in the clutch, and does not rank who is best at it.</p>
+        <p>Other popular ideas went the same way (Table 1).</p>
+        <div class="tbl"><table><caption><b>Table 1.</b> Ideas we tested and dropped</caption><thead><tr><th scope="col">The idea</th><th scope="col">Repeats next season</th></tr></thead><tbody><tr><td>Plays well when a starter is in foul trouble</td><td>0.06</td></tr><tr><td>Holds up against the other team’s starters</td><td>0.06</td></tr><tr><td>Steady from game to game</td><td>0.05</td></tr><tr><td>Has chemistry with a particular starter</td><td>0.01</td></tr><tr><td>Holds up when given more minutes</td><td>−0.04</td></tr><tr><td>Raises their game in the playoffs</td><td>−0.07</td></tr></tbody></table></div></section>
+      <section><h4>What coaches already know</h4>
+        <p>A coach’s trust turns out to carry information. We measured it as a player’s share of close fourth-quarter minutes. Among 915 bench players on playoff teams, 55% of the least trusted dropped out of the rotation in the playoffs, against 11% of the most trusted (Figure 4).</p>
+        <figure class="fig" data-fig="nba-trust"><figcaption><b>Figure 4.</b> Bench players who dropped out of the playoff rotation, by how much their coach trusted them late in close games</figcaption></figure>
+        <p>The interesting players are the ones where trust and value disagree. The dashboard lists them as Underused and Over-trusted.</p>
+        <p>Meanwhile, the league trusts its benches less than it used to. The bench plays as much as ever, but its share of close fourth-quarter minutes fell from 43.8% to 36.8% (Figure 5). That is odd, because a point from the bench is worth about as much as a point from a starter. One extra point per game is worth roughly 2.4 wins a season, whoever it comes from.</p>
+        <figure class="fig" data-fig="nba-trend"><figcaption><b>Figure 5.</b> The bench’s share of all minutes, and of close fourth-quarter and overtime minutes</figcaption></figure></section>
+      <section><h4>Where it falls short</h4>
+        <ul><li>There is no tracking data, so we can’t see who guarded whom.</li><li>The ratings lean on earlier seasons, so they are slow to notice a breakout.</li><li>The coach view suggests substitutions without knowing about fouls, fatigue or matchups. The coach knows about those.</li></ul></section>
+      <section><h4>What I took from it</h4>
+        <p>The most useful result was a zero. A clutch ranking would have been a fun page on the dashboard, and it would have meant very little. I would rather hand a coach a tool that says “we can’t tell” than one that guesses with confidence.</p>
+        <p>We were a team of five, and I worked on every part of it with them. AI tools wrote and ran much of the code under our direction and review. We decided what to measure and what to throw out.</p></section>
+      <section class="refs"><h4>Sources</h4>
+        <ol><li>Play-by-play data for 12 NBA seasons, supplied by the competition organizers.</li><li><a href="https://github.com/wsamuels-usc/12-26-MSBA-Sports-Case-Comp/blob/main/docs/METHODS_LBV.md">How LBV is built and tested</a>, project repository.</li><li><a href="https://github.com/wsamuels-usc/12-26-MSBA-Sports-Case-Comp/blob/main/docs/METHODS.md">Supporting analysis: trust, playoffs and league trends</a>, project repository.</li></ol></section>
+    </div>
+  </article>
   <div class="snaps"><figure class="wide"><img src="img/presenting.webp" alt="Three teammates at the front of a classroom, one speaking at the podium in front of a slide about play-by-play events" width="1500" height="1000"><figcaption>Presenting it at the case competition</figcaption></figure><figure><img src="img/team-formal.webp" alt="The five-person team in dark suits on a campus lawn, hands folded" width="1500" height="1000"><figcaption>The team</figcaption></figure><figure><img src="img/team-peace.webp" alt="The same five teammates a moment later, all holding up peace signs" width="1500" height="1000"><figcaption>The team, a few seconds later</figcaption></figure></div>
 </template>
 <template id="yunnan-coffee" data-img="img/terraces.webp" data-next="workforce-retention">
@@ -180,6 +225,45 @@
     <div><h3>My part</h3><p>I helped build it with my team for a decision analytics course at USC.</p></div>
   </div>
   <p class="btns"><a class="btn solid" href="https://yunnan-coffee-global-entry.flaredlaugh2.chatgpt.site">Open the tool</a><a class="btn" href="https://www.youtube.com/watch?v=_ebX7scGW8w">Watch the demo</a><a class="btn" href="https://github.com/betakappa123/cpg-global-entry-strategy">See the code</a></p>
+  <article class="paper" aria-labelledby="paper-t">
+    <header class="phead"><h3 id="paper-t">The answer was “not yet”</h3><p class="by">Benjamin Cai and team<br>DSO 576, USC Marshall, December 2026</p></header>
+    <div class="ptext">
+      <section class="abs"><h4>Abstract</h4>
+        <p>Suppose a coffee company in Yunnan has 50 more tonnes to sell each year. Should they go overseas or stay home, and if overseas, where? We built a decision tool that puts ten years of market data next to a cost model and a scoring system the user can adjust. Australia and Japan come out on top, half a point apart, and neither clears the bar we set for a launch. The most useful part was what the data did to our own first plan, which had already picked a winner.</p></section>
+      <section><h4>The decision</h4>
+        <p>Yunnan grows most of China’s coffee. The company we had in mind is mid-sized. It grows, processes and roasts its own beans, and it has to decide where the next harvest goes. Selling at home is simple but crowded. Selling abroad can pay more per kilo, and it adds shipping, tariffs and customers who may never have heard of Yunnan.</p>
+        <p>We turned that into three smaller questions: which market, which product and which kind of shop.</p></section>
+      <section><h4>The data</h4>
+        <p>The market data comes from Euromonitor Passport, through USC Libraries. It covers how much coffee people buy, where they buy it and what it comes in, for ten countries from 2015 to 2025. It is licensed, so I describe it here and don’t reprint it.</p>
+        <p>Cleaning it was mostly a matter of not inventing things. India’s ready-to-drink coffee, for example, has no reported volume at all. Turning those blanks into zeros would have announced that nobody in India has ever opened a can of iced coffee. We left blanks as blanks, and the tool says “not available” when it doesn’t know.</p></section>
+      <section><h4>How the tool decides</h4>
+        <p>It does two things. First, it works out what the coffee would earn. Each kilo costs $7.50 in beans and $4.00 in roasting and packing wherever it goes. Shipping, tariffs and marketing are added for each market, and what remains is profit (Figure 1).</p>
+        <figure class="fig" data-fig="yun-kilo"><figcaption><b>Figure 1.</b> Where the price of one kilo goes, in US dollars, at 50 tonnes a year</figcaption></figure>
+        <p>Second, it scores each market out of 100 on five things (Table 1). The user can change the weights. A market needs 80 points to be called a priority.</p>
+        <div class="tbl"><table><caption><b>Table 1.</b> What goes into a market’s score</caption><thead><tr><th scope="col">What we score</th><th scope="col">Weight</th><th scope="col">Where it comes from</th></tr></thead><tbody><tr><td>Profit margin</td><td>30</td><td>Our cost model</td></tr><tr><td>Growth in coffee volume</td><td>25</td><td>Measured, 2015 to 2025</td></tr><tr><td>Low tariffs</td><td>20</td><td>Planning assumption</td></tr><tr><td>Shipping time</td><td>15</td><td>Planning assumption</td></tr><tr><td>Openness to Yunnan coffee</td><td>10</td><td>Our own judgment</td></tr></tbody></table></div>
+        <p>Only growth is measured directly. Everything else rests on assumptions, and the tool labels them that way.</p></section>
+      <section><h4>What it says</h4>
+        <p>Australia leads with 77.8 and Japan follows with 77.3 (Figure 2). That gap is not a finding. Raise the weight on shipping time from 15 to 20 and Japan goes first.</p>
+        <figure class="fig" data-fig="yun-rank"><figcaption><b>Figure 2.</b> Market scores out of 100, with the tool’s starting weights</figcaption></figure>
+        <p>The rest of the order is firmer. We re-ran the scoring with 100,000 different mixes of weights. Australia or Japan came first in 96% of them, and the United States came last in nearly all.</p>
+        <p>At the starting weights nobody reaches 80, mostly because coffee sales in these markets are barely growing. Volume rose 1.5% a year in Australia and slipped 1.1% a year in Japan.</p>
+        <p>The United States shows what a tariff does. At the 25% rate we assumed, $7 of every $28 goes to customs before anyone has tasted the coffee.</p>
+        <p>Price matters as much as place (Figure 3). At $26 a kilo, 50 tonnes sold to Japan earns $625,000 in the model, against $195,000 for the same coffee at home. Cut the price to $15 and it earns $75,000, and the tool changes its verdict to “hold.” Japan beats staying home at any price above $17.40. The United States needs $26.13.</p>
+        <figure class="fig" data-fig="yun-price"><figcaption><b>Figure 3.</b> Modeled yearly profit on 50 tonnes, by selling price per kilo</figcaption></figure></section>
+      <section><h4>What the data did to our first plan</h4>
+        <p>Our first plan named Japan the winner, put South Korea second, and said coffee in China was growing 14.8% a year. Then we checked it against the data (Table 2).</p>
+        <div class="tbl"><table><caption><b>Table 2.</b> The first plan and the finished tool</caption><thead><tr><th scope="col"></th><th scope="col">First plan</th><th scope="col">Finished tool</th></tr></thead><tbody><tr><td>Coffee volume in China</td><td>Up 14.8% a year</td><td>Down 0.3% a year</td></tr><tr><td>Top market</td><td>Japan, 86.4</td><td>Australia, 77.8</td></tr><tr><td>South Korea</td><td>Second, 86.0</td><td>Not ranked, no data</td></tr><tr><td>Verdict</td><td>Go, East Asia first</td><td>Not yet</td></tr></tbody></table></div>
+        <p>In the data, the volume of coffee sold in China’s shops had slipped by 0.3% a year. That counts packs on shelves, not cups in cafés. South Korea was not in our data at all, so its second place rested on nothing. We rewrote the brief with a new instruction in it: “Do not assume Japan must win.” South Korea stayed on the page, marked “insufficient data,” because a gap you can see is better than one you can’t.</p>
+        <p>Later our instructor noticed that changing the price seemed to move only the tariff. The math was right, but the chart had left out profit. Two pages could also disagree about the same market. To a user, a right answer drawn wrong is a wrong answer. So we redrew the chart to run from revenue to profit, made every page use the same inputs, and wrote ten tests to keep it that way.</p></section>
+      <section><h4>What it can’t tell you</h4>
+        <ul><li>Prices, shipping and tariffs are planning assumptions, not quotes.</li><li>Profit here leaves out overhead, tax and a distributor’s cut.</li><li>The data shows how much coffee a country buys. It doesn’t show how much it would like ours.</li></ul></section>
+      <section><h4>What I would do next</h4>
+        <p>Stop modeling and start calling. Quotes from a few importers in Australia and Japan, a proper tariff check and one small trial shipment would teach the company more than another chart would.</p>
+        <p>The data cleaning script and the first build specification in the repository are mine, and I worked on the rest with my team. AI coding tools built the dashboard from our written brief.</p></section>
+      <section class="refs"><h4>Sources</h4>
+        <ol><li>Euromonitor International, Passport: coffee market sizes, retail channels, pack types and pack sizes. Accessed through USC Libraries, September and October 2026.</li><li><a href="https://github.com/betakappa123/cpg-global-entry-strategy/blob/main/BUILD_SPEC.md">The first plan</a>, project repository.</li><li><a href="https://github.com/betakappa123/cpg-global-entry-strategy/blob/main/dashboard/docs/dashboard-revision-2026-12-05.md">What we fixed after feedback</a>, project repository.</li></ol></section>
+    </div>
+  </article>
 </template>
 <template id="workforce-retention" data-img="img/tower.webp" data-next="nba-analytics-dashboard">
   <h2>Workforce Retention</h2>
@@ -191,12 +275,55 @@
     <div><h3>Where it went</h3><p>It was presented at Purdue’s Fall 2025 Research Expo and earned a Distinction Award.</p></div>
   </div>
   <p class="btns"><a class="btn solid" href="https://github.com/betakappa123/ibm-hr-attrition-case">See the code</a></p>
+  <article class="paper" aria-labelledby="paper-t">
+    <header class="phead"><h3 id="paper-t">Predicting who leaves is the easy half</h3><p class="by">Benjamin Cai and team<br>Purdue Fall 2025 Research Expo, Distinction Award</p></header>
+    <div class="ptext">
+      <section class="abs"><h4>Abstract</h4>
+        <p>About one in six employees in this dataset left. We trained four models to guess who, using 1,470 records that IBM made up for practice. The main model found about half of the people who left, and most of the people it flagged stayed. That can still be worth using, but only if the help offered to flagged people works at least 8% of the time. Nothing in the data says whether it would.</p></section>
+      <section><h4>The question</h4>
+        <p>Losing people is expensive, so the pitch for this kind of model writes itself. Spot who is about to go, step in, and save the cost of replacing them.</p>
+        <p>There are two halves to that. One is prediction. The other is whether stepping in does any good. It is tempting to stop after the first half, because the first half comes with a score. We tried to be honest about the second.</p></section>
+      <section><h4>The data</h4>
+        <p>IBM published 1,470 fictional employee records for people to practice on. Each one has an age, a job, a salary, overtime, satisfaction ratings and whether the person left. Of the 1,470, 237 did, or 16.1%.</p>
+        <p>There are no missing values and no duplicates, which is the first clue that it isn’t real. Three columns were the same for everybody. One of them says that every employee works a standard 80 hours. We dropped those, and kept employee numbers away from the models.</p></section>
+      <section><h4>What goes with leaving</h4>
+        <p>Two groups stand out. Of the people in their first year or so, 34.9% left. Of the people who worked overtime, 30.5% did. In both cases the rate at the other end was 10.4% (Figure 1). Overtime also mattered most to the main model, about three times as much as anything else.</p>
+        <figure class="fig" data-fig="hr-gaps"><figcaption><b>Figure 1.</b> Share of people who left, in the groups that left most and least</figcaption></figure>
+        <p>These are links, not causes. People who work overtime may also have jobs that are harder in other ways. And if you test 27 things, a few will look important by luck, so we corrected for that. Twenty still stood out.</p></section>
+      <section><h4>Four models and one locked drawer</h4>
+        <p>We put 294 people in a locked drawer and trained on the other 1,176. Every choice, including which model to use and where to draw the line, was made before opening the drawer. It is easy to break that rule by accident, for example by copying the rare cases to balance the data before splitting it. So the code has tests that check for it.</p>
+        <div class="tbl"><table><caption><b>Table 1.</b> How the four models did. The score runs from 0.16, which is guessing, to 1.</caption><thead><tr><th scope="col">Model</th><th scope="col">Score in training</th><th scope="col">Score on new people</th><th scope="col">Flags that were right</th><th scope="col">Leavers found</th></tr></thead><tbody><tr><td>XGBoost</td><td>0.64</td><td>0.57</td><td>41%</td><td>53%</td></tr><tr><td>Logistic regression that drops weak inputs</td><td>0.62</td><td>0.59</td><td>57%</td><td>45%</td></tr><tr><td>Plain logistic regression</td><td>0.61</td><td>0.56</td><td>56%</td><td>43%</td></tr><tr><td>Random forest</td><td>0.59</td><td>0.47</td><td>43%</td><td>51%</td></tr></tbody></table></div>
+        <p>XGBoost won in training, so it became the main model. On the new people, a much simpler logistic regression did slightly better. With only 47 leavers in the drawer that is close to a tie, so we kept the choice we had made before looking.</p>
+        <p>The simpler model also ignored 16 of its 49 inputs, including monthly pay. That does not mean pay doesn’t matter. A person’s job and experience already say most of what their pay would.</p></section>
+      <section><h4>Where to draw the line</h4>
+        <p>The model gives each person a risk score. Somebody still has to decide how high is high enough to act, and that choice is a trade (Figure 2). A low line finds more of the people who will leave and bothers more of the people who won’t.</p>
+        <figure class="fig" data-fig="hr-line"><figcaption><b>Figure 2.</b> The trade between finding leavers and being right, as the line moves (XGBoost, training rounds)</figcaption></figure>
+        <p>At the line we chose, the model flagged 61 of the 294 people in the drawer. It was right about 25 and missed 22 others who left. Move the line up to 0.50 and it flags 24, is right about 18, and misses 29.</p></section>
+      <section><h4>Is it worth doing?</h4>
+        <p>Take a company of 5,000 people, where losing someone costs $45,000 and a supportive check-in costs $1,500. Those are our assumptions, and the code lets you change them. The model would flag about 1,040 people a year, so the check-ins would cost about $1.56 million.</p>
+        <p>If a check-in keeps 15% of the people who were going to leave, the company comes out $1.33 million ahead. At 8% it breaks even. At zero, it has spent $1.56 million on nice conversations (Figure 3).</p>
+        <figure class="fig" data-fig="hr-pay"><figcaption><b>Figure 3.</b> Net savings in a year, by how often a check-in keeps someone who was going to leave</figcaption></figure>
+        <p>Checking in with everybody needs 21% to break even. Past about 35%, though, helping everybody beats using the model at all.</p>
+        <p>One more trap sits in the wording. “Cut attrition by 10 percent” and “cut it by 10 points” sound alike. In this company the first is 81 people and the second is 500.</p></section>
+      <section><h4>Who the model misses</h4>
+        <p>The model is not equally good at spotting everyone. Among people under 40, it found 20 of the 31 who left. Among people 40 and over, it found 5 of 16, even though both groups left at about the same rate (Figure 4).</p>
+        <figure class="fig" data-fig="hr-miss"><figcaption><b>Figure 4.</b> Share of the people who left that the model found, by group</figcaption></figure>
+        <p>These are small numbers, but a gap that size is a reason to stop and look before using the model on anyone. Hiding age, gender and marital status from a model barely changed its score, because other inputs, such as years of experience, say much the same thing. Leaving a column out does not make a model fair.</p></section>
+      <section><h4>What I would not use it for</h4>
+        <p>Real decisions about real people. The data is fictional, it is a single snapshot, and it mixes people who quit with people who were let go. Even with better data, a score like this should only lead to an offer of help, never to a decision about someone’s job, pay or promotion.</p></section>
+      <section><h4>What I would do next</h4>
+        <p>Run a small trial. Offer the check-in to half of the flagged people, picked at random, and see whether more of them stay. How often the help works is the number this whole question turns on, and no model can supply it.</p></section>
+      <section class="refs"><h4>Sources</h4>
+        <ol><li><a href="https://www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset">IBM HR Analytics Employee Attrition &amp; Performance</a>, a fictional dataset, on Kaggle.</li><li><a href="https://github.com/betakappa123/ibm-hr-attrition-case">Code, tests and full results</a>, project repository.</li></ol></section>
+    </div>
+  </article>
   <div class="snaps"><figure class="wide"><img src="img/expo.webp" alt="Four people smiling in front of a research poster at an expo" width="1500" height="1000"><figcaption>At Purdue’s Research Expo</figcaption></figure></div>
 </template>
 
-<script src="surface.js?v=21"></script>
-<script src="main.js?v=21"></script>
-<script src="book.js?v=21"></script>
-<script src="music.js?v=21"></script>
+<script src="surface.js?v=22"></script>
+<script src="papers.js?v=22"></script>
+<script src="main.js?v=22"></script>
+<script src="book.js?v=22"></script>
+<script src="music.js?v=22"></script>
 </body>
 </html>
