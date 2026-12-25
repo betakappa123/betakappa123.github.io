@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>Benjamin Cai</title>
-<meta name="claude:search" content="Personal portfolio website for Benjamin Cai, a business analytics graduate student and former Division I golfer. A golf shot loads the page, then scrolling moves one gold ball across a surface of fine lines that bends like gravity, past projects, experience, a photobook, a wall of album covers and contact links. Dark pine green, cinematic, scroll-driven.">
+<meta name="claude:search" content="Personal portfolio website for Benjamin Cai, a business analytics graduate student and former Division I golfer. A golf shot loads the page, then scrolling moves one gold ball across a surface of fine lines that bends like gravity, past projects, experience, an introduction, a short golf timeline, a photobook, a wall of album covers and contact links. Dark pine green, cinematic, scroll-driven.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <link rel="preload" href="font/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20">
+<link rel="stylesheet" href="style.css?v=21">
 </head>
 <body>
 <canvas id="surface" aria-hidden="true"></canvas>
@@ -21,7 +21,7 @@
 <header id="bar">
   <a class="me" href="#top">Benjamin Cai</a>
   <nav aria-label="Sections">
-    <a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#off"><span>In my </span><span>free time</span></a><a href="#hello">Say hello</a>
+    <a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#off"><span>In my </span><span>free time</span></a><a href="#hello">Say hello</a>
   </nav>
 </header>
 
@@ -34,58 +34,6 @@
         <p class="btns"><a class="btn solid" href="#hello">Say hello</a><a class="btn" href="#projects">See my projects</a></p>
       </div>
       <p id="line">I like good analysis, and I like it even more when people understand it.</p>
-    </div>
-  </section>
-
-  <section id="about" class="road">
-    <h2 class="vh">About</h2>
-    <div class="stage">
-      <svg id="axis" aria-hidden="true"><path id="a0"/><path id="a1"/><g id="pegs"></g></svg>
-      <div class="fair">
-        <div class="start">
-          <h3 class="huge">How I got there</h3>
-          <p class="big">I played D1 golf for two years, which is great training for a career in data: long stretches of quiet concentration, followed by finding out exactly how wrong you were.</p>
-        </div>
-        <div class="year">
-          <h4 class="yr">2018</h4>
-          <figure style="--ar:1.499;--h:43vh"><img src="img/golf-2018.webp" alt="Three young golfers and an adult in a pink polo standing arm in arm beside a white fence" width="1024" height="683"><figcaption><b>Moved to the United States</b><span>To pursue an athletic and academic career</span></figcaption></figure>
-        </div>
-        <div class="year">
-          <h4 class="yr">2020</h4>
-          <figure class="duo"><div class="mark"><img style="--ar:1.414" src="img/golf-future-walk.webp" alt="Benjamin Cai pushing a golf cart down the fairway under a white umbrella" width="1000" height="707"><img style="--ar:1.351" src="img/golf-future.webp" alt="Benjamin Cai holding a trophy and a scoreboard at the Future Masters" width="1351" height="1000"></div><figcaption><b>Future Masters</b><span>64 in the second round, the lowest of the tournament</span></figcaption></figure>
-        </div>
-        <div class="year">
-          <h4 class="yr">2021</h4>
-          <figure style="--ar:1.500;--h:43vh"><img src="img/golf-signing.webp" alt="Benjamin Cai signing with Purdue at a table with a Leadbetter Golf Academy cloth, with balloons behind" width="1500" height="1000"><figcaption><b>Committed to Purdue</b></figcaption></figure>
-        </div>
-        <div class="year">
-          <h4 class="yr">2022</h4>
-          <figure style="--ar:1.450;--h:43vh"><img src="img/golf-fjt.webp" alt="Benjamin Cai holding a crystal trophy on a golf course, beside someone in a cream jacket" width="1450" height="1000"><figcaption><b>Florida Junior Tour</b><span>Won it, 1st place</span></figcaption></figure>
-          <figure style="--ar:0.770;--h:47vh"><img src="img/golf-ajga.webp" alt="Benjamin Cai holding a glass trophy at an AJGA prize table" width="924" height="1200"><figcaption><b>AJGA Sung Hyun Park Junior Championship</b><span>3rd place</span></figcaption></figure>
-          <figure style="--ar:0.800;--h:47vh"><img src="img/golf-open.webp" alt="Benjamin Cai holding a U.S. Open plaque beside a lake" width="960" height="1200"><figcaption><b>U.S. Open Local Qualifier</b><span>Shot 66 and qualified</span></figcaption></figure>
-          <figure class="stat"><div class="mark"><div class="logos"><img src="img/logo-rolex.webp" alt="Rolex" width="900" height="500"><img src="img/logo-ajga.webp" alt="American Junior Golf Association" width="358" height="267"></div><div class="num">85</div></div><figcaption><b>Rolex Junior National Rankings</b><span>Where I finished my junior career</span></figcaption></figure>
-        </div>
-        <div class="year last">
-          <h4 class="yr">2022–24</h4>
-          <figure class="duo tall"><div class="mark"><img style="--ar:.955" src="img/golf-purdue.webp" alt="Benjamin Cai mid-swing in a Purdue cap and black polo" width="1320" height="1382"><img style="--ar:.8" src="img/polo.webp" alt="Benjamin Cai in a Purdue golf polo, arms crossed" width="1000" height="1500" loading="lazy"></div><figcaption><b>Purdue Men’s Golf</b><span>Two years of NCAA Division I</span></figcaption></figure>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="me" class="about">
-    <div class="pin">
-      <div class="face"><canvas id="face" role="img" aria-label="Portrait of Benjamin Cai, drawn from fine lines that settle into a photograph"></canvas></div>
-    </div>
-    <div class="words">
-      <p class="big">Now I’m getting my master’s in business analytics at USC, where I’ve developed a soft spot for good analysis that gets ignored because nobody explained it well.</p>
-      <p>I want to build tools people trust enough to argue with, and help teams get on the same page before the third <span style="white-space:nowrap">follow-up</span> meeting.</p>
-      <dl class="facts">
-        <div><dt>USC Marshall</dt><dd>MS in Business Analytics, May 2028. MSBA Core Representative.</dd></div>
-        <div><dt>Purdue University</dt><dd>BS in Business Analytics and Information Management, May 2026.</dd></div>
-        <div><dt>Tools</dt><dd>Python, R, SQL, HTML/CSS, Tableau, Power BI, Excel, BigQuery, Claude Code</dd></div>
-        <div><dt>Languages</dt><dd>English and Mandarin</dd></div>
-      </dl>
     </div>
   </section>
 
@@ -112,19 +60,56 @@
     </div>
   </section>
 
+  <section id="about" class="about">
+    <h2 class="vh">About</h2>
+    <div class="pin">
+      <div class="face"><canvas id="face" role="img" aria-label="Portrait of Benjamin Cai, drawn from fine lines that settle into a photograph"></canvas></div>
+    </div>
+    <div class="words">
+      <p class="big">I’m getting my master’s in business analytics at USC, where I’ve developed a soft spot for good analysis that gets ignored because nobody explained it well.</p>
+      <p>I want to build tools people trust enough to argue with, and help teams get on the same page before the third <span style="white-space:nowrap">follow-up</span> meeting.</p>
+      <dl class="facts">
+        <div><dt>USC Marshall</dt><dd>MS in Business Analytics, May 2028. MSBA Core Representative.</dd></div>
+        <div><dt>Purdue University</dt><dd>BS in Business Analytics and Information Management, May 2026.</dd></div>
+        <div><dt>Tools</dt><dd>Python, R, SQL, HTML/CSS, Tableau, Power BI, Excel, BigQuery, Claude Code</dd></div>
+        <div><dt>Languages</dt><dd>English and Mandarin</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="golf" class="road">
+    <div class="stage">
+      <svg id="axis" aria-hidden="true"><path id="a0"/><path id="a1"/><g id="pegs"></g></svg>
+      <div class="fair">
+        <div class="start">
+          <h2 class="huge">How I got here</h2>
+          <p class="big">I played D1 golf for two years, which is great training for a career in data: long stretches of quiet concentration, followed by finding out exactly how wrong you were.</p>
+        </div>
+        <div class="year">
+          <h3 class="yr">2018</h3>
+          <figure style="--ar:1.499;--h:43vh"><img src="img/golf-2018.webp" alt="Three young golfers and an adult in a pink polo standing arm in arm beside a white fence" width="1024" height="683"><figcaption><b>Moved to the United States</b><span>To pursue an athletic and academic career</span></figcaption></figure>
+        </div>
+        <div class="year">
+          <h3 class="yr">2022</h3>
+          <figure style="--ar:0.800;--h:47vh"><img src="img/golf-open.webp" alt="Benjamin Cai holding a U.S. Open plaque beside a lake" width="960" height="1200"><figcaption><b>U.S. Open Local Qualifier</b><span>Shot 66 and qualified</span></figcaption></figure>
+          <figure class="stat"><div class="mark"><div class="logos"><img src="img/logo-rolex.webp" alt="Rolex" width="900" height="500"><img src="img/logo-ajga.webp" alt="American Junior Golf Association" width="358" height="267"></div><div class="num">85</div></div><figcaption><b>Rolex Junior National Rankings</b><span>Where I finished my junior career</span></figcaption></figure>
+        </div>
+        <div class="year last">
+          <h3 class="yr">2022–24</h3>
+          <figure class="duo tall"><div class="mark"><img style="--ar:.955" src="img/golf-purdue.webp" alt="Benjamin Cai mid-swing in a Purdue cap and black polo" width="1320" height="1382"><img style="--ar:.8" src="img/polo.webp" alt="Benjamin Cai in a Purdue golf polo, arms crossed" width="1000" height="1500" loading="lazy"></div><figcaption><b>Purdue Men’s Golf</b><span>Two years of NCAA Division I</span></figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="off" class="off"><div class="duo">
     <div id="book" class="book"><div class="stage">
       <div id="offhead"><h2 class="huge">In my free time</h2><p class="big">Mostly my friends, and whatever is on repeat.</p></div>
     <ol id="prints" class="prints">
-      <li><figure><img src="img/book-gameday.webp" alt="A group of friends on a campus lawn, many in cardinal and gold" width="1200" height="900" loading="lazy"></figure></li>
-      <li><figure><img src="img/book-tailgate.webp" alt="Five friends with drinks at a tailgate, standing in the sun in front of a white tent" width="900" height="1200" loading="lazy"></figure></li>
-      <li><figure><img src="img/book-butterfly.webp" alt="Three golfers on a green at dusk, holding up a flag with a butterfly on it" width="900" height="1200" loading="lazy"></figure></li>
-      <li><figure><img src="img/book-beach.webp" alt="A row of friends on wet sand at the beach, all posing differently" width="905" height="1200" loading="lazy"></figure></li>
-      <li><figure><img src="img/book-dinner.webp" alt="Six friends around a restaurant table with half-finished plates" width="1200" height="724" loading="lazy"></figure></li>
-      <li><figure><img src="img/book-bowling.webp" alt="A selfie of friends at a bowling alley, with an open laptop on a table beside them" width="900" height="1200" loading="lazy"></figure></li>
       <li><figure><img src="img/book-castle.webp" alt="Seven friends at night in front of a castle lit in orange and purple" width="1200" height="900" loading="lazy"></figure></li>
+      <li><figure><img src="img/book-butterfly.webp" alt="Three golfers on a green at dusk, holding up a flag with a butterfly on it" width="900" height="1200" loading="lazy"></figure></li>
+      <li><figure><img src="img/book-dinner.webp" alt="Six friends around a restaurant table with half-finished plates" width="1200" height="724" loading="lazy"></figure></li>
       <li><figure><img src="img/book-squid.webp" alt="Friends in bright plush squid hats inside a toy workshop" width="900" height="1200" loading="lazy"></figure></li>
-      <li><figure><img src="img/book-water.webp" alt="A group of friends at a night festival, beside a water refill station" width="1200" height="900" loading="lazy"></figure></li>
     </ol>
       <canvas id="album" aria-hidden="true"></canvas>
       <button id="prev" type="button" aria-label="Previous page"></button><button id="next" type="button" aria-label="Next page"></button>
@@ -209,9 +194,9 @@
   <div class="snaps"><figure class="wide"><img src="img/expo.webp" alt="Four people smiling in front of a research poster at an expo" width="1500" height="1000"><figcaption>At Purdue’s Research Expo</figcaption></figure></div>
 </template>
 
-<script src="surface.js?v=20"></script>
-<script src="main.js?v=20"></script>
-<script src="book.js?v=20"></script>
-<script src="music.js?v=20"></script>
+<script src="surface.js?v=21"></script>
+<script src="main.js?v=21"></script>
+<script src="book.js?v=21"></script>
+<script src="music.js?v=21"></script>
 </body>
 </html>

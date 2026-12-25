@@ -25,7 +25,7 @@ const well = (g, w, h, cx, cy, r, deep, gap, width) => { g.lineWidth = width; fo
 const PAPER = '#2c2d28';
 const page = fn => { let info; const c = sheet(PAPER, g => { info = fn(g); }); return { c, ...info }; };
 const spots = [                                                                         // one photo to a page: where it sits, how wide it is and how far it leans
-  [500, 610, 900, -1.6], [508, 622, 800, 1.4], [492, 628, 800, -1.2], [506, 622, 780, 1.3], [500, 612, 910, -1.3], [494, 626, 800, 1.2], [500, 616, 900, -1.2], [506, 624, 800, 1.6], [500, 612, 900, -1.4],
+  [500, 612, 900, -1.4], [508, 622, 800, 1.4], [500, 616, 910, 1.2], [492, 626, 800, -1.6],
 ].map((s, i) => () => page(g => print(g, i, ...s)));
 const end = fn => sheet('#163a2c', g => { g.strokeStyle = '#e3b565'; g.globalAlpha = .34; well(g, 1000, 1250, fn ? 500 : 420, fn ? 1010 : 560, 250, 150, 21, 2.4); g.globalAlpha = 1; fn && fn(g); });
 const plate = () => end(g => {                                                          // the bookplate inside the front cover
@@ -105,12 +105,12 @@ const load = async () => { if (asked) return; asked = true;
 new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { o.disconnect(); load(); } }, { rootMargin: '250% 0px' }).observe(road);
 
 /* ---------- timing: everything is a function of how many screens have gone by ---------- */
-const N = Math.ceil(pages.length / 2), TC = .034, TP = .0085, OPEN = innerWidth < 820 ? [.1, .82] : [.06, .56];
+const N = Math.ceil(pages.length / 2), odd = pages.length % 2, TC = .034, TP = .0085, OPEN = innerWidth < 820 ? [.1, .82] : [.06, .56];
 let vw, vh, top, phone, Un, mid, legs = [], holds = [], cam = [];
 const measure = () => { vw = root.clientWidth; vh = innerHeight; phone = vw < 820; const r = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(cv.clientWidth * r); cv.height = Math.round(cv.clientHeight * r);
   Un = phone ? Math.min(vw * .84, vh * .485 / 1.3) : Math.min(vh * .515 / 1.3, (vw * .55 - head.offsetLeft) / 2.09); mid = phone ? .5 : (head.offsetLeft + (vw * .55 - head.offsetLeft) / 2) / vw; road.style.setProperty('--mid', mid); legs = [OPEN]; holds = [0, OPEN[1] + .1]; cam = [[0, .5], [OPEN[1], .5]]; let v = OPEN[1];
-  for (let k = 0; k < N - 1; k++) { if (phone) { if (k) { cam.push([v + .12, -.5], [v + .36, .5]); holds.push(v + .42); v += .36; } v += .14; legs.push([v, v + .44]); cam.push([v, .5], [v + .44, -.5]); v += .44; holds.push(v + .05); } else { v += .12; legs.push([v, v + .34]); v += .34; holds.push(v + .06); } }
-  if (phone) { cam.push([v + .12, -.5], [v + .36, .5]); holds.push(v + .42); v += .36; }                                              // the last photo is on a right-hand page, so the album stays open there
+  for (let k = 0; k < N - odd; k++) { if (phone) { if (k) { cam.push([v + .12, -.5], [v + .36, .5]); holds.push(v + .42); v += .36; } v += .14; legs.push([v, v + .44]); cam.push([v, .5], [v + .44, -.5]); v += .44; holds.push(v + .05); } else { v += .12; legs.push([v, v + .34]); v += .34; holds.push(v + .06); } }
+  if (phone && odd) { cam.push([v + .12, -.5], [v + .36, .5]); holds.push(v + .42); v += .36; }                                       // the album ends open at its last photo: on the right with an odd number, on the left with an even one
   road.style.height = Math.round((v + .42 + 1) * vh) + 'px'; top = road.getBoundingClientRect().top + scrollY; dirty = true; };
 const pan = v => { if (!phone) return 0; let i = 0; while (i < cam.length - 2 && v > cam[i + 1][0]) i++; return mix(cam[i][1], cam[i + 1][1], ease(seg(v, cam[i][0], cam[i + 1][0]))); };
 const tip = (p, L) => { let x = 0, z = 0; for (let i = 0; i < 28; i++) { const f = Math.PI * ease(clamp(p * (1 + L) - L * (1 - (i + .5) / 28))); x += Math.cos(f) / 28; z += Math.sin(f) / 28; } return [x, z]; };

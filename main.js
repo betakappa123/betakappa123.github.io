@@ -45,7 +45,7 @@ const measure = () => {
   const hs = page($('.hero')), st = page($('.hero .stage')), off = st.y;               // letter homes, relative to the stage
   M.letters = letters.map(e => { const r = page(e); return [r.x + r.w / 2, r.y - off + r.h * .45, r.h]; });
   M.words = words.map(e => { const r = page(e); return [r.x + r.w / 2, r.y - off + r.h / 2]; });
-  M.hero = hs; for (const k of ['projects', 'about', 'me', 'experience', 'off', 'book', 'music', 'hello']) M[k] = page($('#' + k));
+  M.hero = hs; for (const k of ['projects', 'experience', 'about', 'golf', 'off', 'book', 'music', 'hello']) M[k] = page($('#' + k));
   prints.forEach(p => { p.box = page(p.el); p.last = -1; });
   road.box = page(road.el); road.run = run; road.figs.forEach(f => { f.x = f.el.offsetLeft + f.el.offsetParent.offsetLeft; f.w = f.el.offsetWidth; f.last = -1; });
   road.pad = parseFloat(getComputedStyle(road.row).paddingLeft);
@@ -68,13 +68,15 @@ const measure = () => {
     S(h0 + vh * 2.4, { dim: .34, bx: small ? .85 : .9, by: .8 }),
     S(M.projects.y - vh * .3, { dim: .5, bx: .05, by: small ? .977 : .955, D: .9, s: small ? .7 : 1, lin: 1 }),
     S(M.projects.y + M.projects.h - vh * .95, { dim: .5, bx: .95, by: small ? .977 : .955, D: .9, cy: 12, s: small ? .7 : 1 }),
-    S(road.box.y - vh * .05, { dim: .5, bx: .08, by: small ? .93 : .915, D: 1.3, s: small ? .8 : 1.1 }),
-    S(road.box.y + road.box.h - vh, { dim: .5, bx: small ? .9 : .93, by: small ? .93 : .915, D: 1.3, s: small ? .8 : 1.1 }),
-    S(M.me.y, { dim: .34, bx: small ? .978 : .965, by: .3, D: 1.2, s: small ? .6 : 1 }),
-    S(M.projects.y - vh * .95, { dim: .34, bx: small ? .978 : .965, by: .62, D: 1.2, s: small ? .6 : 1 }),
     S(M.experience.y - vh * .5, { dim: .3, bx: small ? .978 : .965, by: .62, D: 1.2, s: small ? .6 : 1 }),
     S(M.track.y - vh * .5, { dim: .3, track: 1, D: .8 }),
     S(M.track.y + H - vh * .5, { dim: .3, track: 1, D: .8 }),
+    S(M.about.y, { dim: .34, bx: small ? .022 : .02, by: .3, D: 1.2, s: small ? .6 : 1 }),                              // down the left margin, beside the portrait
+    S(road.box.y - vh * .95, { dim: .34, bx: small ? .022 : .02, by: .62, D: 1.2, s: small ? .6 : 1 }),
+    S(road.box.y - vh * .22, { dim: .46, bx: small ? .022 : .02, by: small ? .92 : .9, D: 1.3, s: small ? .6 : 1 }),            // past the heading first, then onto the line
+    S(road.box.y - vh * .02, { dim: .5, bx: .08, by: small ? .93 : .915, D: 1.3, s: small ? .8 : 1.1 }),
+    S(road.box.y + road.box.h - vh, { dim: .5, bx: small ? .9 : .93, by: small ? .93 : .915, D: 1.3, s: small ? .8 : 1.1, lin: 1 }),
+    S(road.box.y + road.box.h - vh * .7, { dim: .46, bx: small ? .9 : .93, by: small ? .63 : .615, D: 1.3, o: 0, s: .6, w: 1 }),      // it rides the line out of view before the album arrives
     S(M.book.y - vh * .35, { dim: .4, bx: small ? .5 : .3, by: small ? .46 : .56, D: 1.4, R: small ? 1.4 : 2.2, o: 0, s: .3, w: 1 }),
     S(M.book.y + vh * .5, { dim: .44, bx: small ? .5 : .3, by: small ? .47 : .585, D: 2.3, R: small ? 1.9 : 3.2, o: 0, s: .3, w: 1 }),        // the surface sinks under the album
     S(M.book.y + M.book.h - vh * 1.02, { dim: .44, bx: small ? .5 : .3, by: small ? .47 : .585, D: 2.3, R: small ? 1.9 : 3.2, o: 0, s: .3, w: 1 }),
@@ -200,12 +202,12 @@ const frame = now => {
     const top = sy < road.box.y ? road.box.y - sy : Math.min(0, road.box.y + road.run - sy), rise = seg(sy, road.box.y - vh * .9, road.box.y - vh * .1);
     road.row.style.transform = `translate3d(${-x.toFixed(1)}px,0,0)`;
     road.years.forEach(g => { g.yr.style.transform = `translateX(${clamp(x + pad - g.x, 0, Math.max(0, g.w - g.lw)).toFixed(1)}px)`; });
-    const rest = vh * (small ? .93 : .915), dip = vh * .034, base = rest + 11 - dip, R = small ? 58 : 92, near = (M.by - top - rest) / (vh * .06), sag = dip * Math.exp(-near * near) * bo, Y = px => base + sag * Math.exp(-(((px - bx) / R) ** 2));
-    const x0 = Math.max(0, pad - x), x1 = Math.min(vw, road.run + vw - x), draw = (a, b) => { if (b <= a) return ''; let d = `M${a.toFixed(1)} ${Y(a).toFixed(1)}`; for (let i = 1; i <= 26; i++) { const t = bx <= a ? a + 3 * R * i / 26 : b - 3 * R * (1 - i / 26); if (t > a && t < b) d += `L${t.toFixed(1)} ${Y(t).toFixed(1)}`; } return d + `L${b.toFixed(1)} ${Y(b).toFixed(1)}`; };
-    $('#a1').setAttribute('d', draw(x0, bx)); $('#a0').setAttribute('d', draw(bx, x1));
+    const gx = sy > road.box.y + road.run ? Math.max(bx, vw * (small ? .9 : .93)) : bx, rest = vh * (small ? .93 : .915), dip = vh * .034, base = rest + 11 - dip, R = small ? 58 : 92, near = (M.by - top - rest) / (vh * .06), sag = dip * Math.exp(-near * near) * bo, Y = px => base + sag * Math.exp(-(((px - gx) / R) ** 2));
+    const x0 = Math.max(0, pad - x), x1 = Math.min(vw, road.run + vw - x), draw = (a, b) => { if (b <= a) return ''; let d = `M${a.toFixed(1)} ${Y(a).toFixed(1)}`; for (let i = 1; i <= 26; i++) { const t = gx <= a ? a + 3 * R * i / 26 : b - 3 * R * (1 - i / 26); if (t > a && t < b) d += `L${t.toFixed(1)} ${Y(t).toFixed(1)}`; } return d + `L${b.toFixed(1)} ${Y(b).toFixed(1)}`; };
+    $('#a1').setAttribute('d', draw(x0, gx)); $('#a0').setAttribute('d', draw(gx, x1));
     road.figs.forEach((f, i) => {
       const px = f.x - x + 5, l = (f.x - x) / vw, c = clamp(l + f.w / vw / 2 - .5, -.85, .85), peg = pegs[i];
-      peg.setAttribute('cx', px.toFixed(1)); peg.setAttribute('cy', Y(px).toFixed(1)); peg.classList.toggle('on', px < bx);
+      peg.setAttribute('cx', px.toFixed(1)); peg.setAttribute('cy', Y(px).toFixed(1)); peg.classList.toggle('on', px < gx);
       if (l > 1.1 || l + f.w / vw < -.1) return;
       f.el.style.transform = `translateY(${(-c * c * 9).toFixed(2)}vh) rotateY(${(-c * 26).toFixed(2)}deg) rotate(${(-c * 2.4).toFixed(2)}deg)`;
       const o = ease(Math.min(rise, seg(1 - l, .02, small ? .7 : .34))); if (o !== f.last) { f.last = o; f.img.classList.toggle('cut', o < .997); f.img.style.setProperty('--o', o.toFixed(4)); }
@@ -219,8 +221,8 @@ const frame = now => {
   }
 
   /* portrait */
-  const fp = calm ? 1 : seg(sy, M.me.y - vh * .75, M.me.y + vh * (vw < 820 ? .42 : .5));
-  if (sy > M.me.y - vh && sy < M.me.y + M.me.h && (fp < 1 || lastFace !== 1)) { drawFace(fp, T); lastFace = lum ? fp : -1; }
+  const fp = calm ? 1 : seg(sy, M.about.y - vh * .8, M.about.y + vh * .2);
+  if (sy > M.about.y - vh && sy < M.about.y + M.about.h && (fp < 1 || lastFace !== 1)) { drawFace(fp, T); lastFace = lum ? fp : -1; }
 };
 
 /* ---------- loader ---------- */
